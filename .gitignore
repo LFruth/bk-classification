@@ -1,7 +1,6 @@
 .venv
 __pycache__
 *.pyc
-models/
 data/trainingset.csv
 data/*.gz
 results

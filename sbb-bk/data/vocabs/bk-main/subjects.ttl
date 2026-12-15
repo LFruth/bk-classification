@@ -1,0 +1,194 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://uri.gbv.de/terminology/bk/01> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Allgemeines"@de .
+
+<https://uri.gbv.de/terminology/bk/02> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Wissenschaft und Kultur allgemein"@de .
+
+<https://uri.gbv.de/terminology/bk/05> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Kommunikationswissenschaft"@de .
+
+<https://uri.gbv.de/terminology/bk/06> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Information und Dokumentation"@de .
+
+<https://uri.gbv.de/terminology/bk/08> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Philosophie"@de .
+
+<https://uri.gbv.de/terminology/bk/10> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Geisteswissenschaften allgemein"@de .
+
+<https://uri.gbv.de/terminology/bk/11> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Theologie, Religionswissenschaft"@de .
+
+<https://uri.gbv.de/terminology/bk/15> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Geschichte"@de .
+
+<https://uri.gbv.de/terminology/bk/17> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Sprach- und Literaturwissenschaft"@de .
+
+<https://uri.gbv.de/terminology/bk/18> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Einzelne Sprachen und Literaturen"@de .
+
+<https://uri.gbv.de/terminology/bk/20> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Kunstwissenschaften"@de .
+
+<https://uri.gbv.de/terminology/bk/21> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Einzelne Kunstformen"@de .
+
+<https://uri.gbv.de/terminology/bk/24> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Theater, Film, Musik"@de .
+
+<https://uri.gbv.de/terminology/bk/30> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Naturwissenschaften allgemein"@de .
+
+<https://uri.gbv.de/terminology/bk/31> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Mathematik"@de .
+
+<https://uri.gbv.de/terminology/bk/33> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Physik"@de .
+
+<https://uri.gbv.de/terminology/bk/35> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Chemie"@de .
+
+<https://uri.gbv.de/terminology/bk/38> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Geowissenschaften"@de .
+
+<https://uri.gbv.de/terminology/bk/39> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Astronomie"@de .
+
+<https://uri.gbv.de/terminology/bk/42> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Biologie"@de .
+
+<https://uri.gbv.de/terminology/bk/43> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Umweltforschung, Umweltschutz"@de .
+
+<https://uri.gbv.de/terminology/bk/44> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Medizin"@de .
+
+<https://uri.gbv.de/terminology/bk/46> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Tiermedizin"@de .
+
+<https://uri.gbv.de/terminology/bk/48> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Land- und Forstwirtschaft"@de .
+
+<https://uri.gbv.de/terminology/bk/49> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Hauswirtschaft"@de .
+
+<https://uri.gbv.de/terminology/bk/50> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Technik allgemein"@de .
+
+<https://uri.gbv.de/terminology/bk/51> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Werkstoffkunde"@de .
+
+<https://uri.gbv.de/terminology/bk/52> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Maschinenbau, Energietechnik, Fertigungstechnik"@de .
+
+<https://uri.gbv.de/terminology/bk/53> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Elektrotechnik"@de .
+
+<https://uri.gbv.de/terminology/bk/54> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Informatik"@de .
+
+<https://uri.gbv.de/terminology/bk/55> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Verkehrstechnik, Verkehrswesen"@de .
+
+<https://uri.gbv.de/terminology/bk/56> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Bauwesen"@de .
+
+<https://uri.gbv.de/terminology/bk/57> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Bergbau"@de .
+
+<https://uri.gbv.de/terminology/bk/58> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Chemische Technik, Umwelttechnik, verschiedene Technologien"@de .
+
+<https://uri.gbv.de/terminology/bk/70> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Sozialwissenschaften allgemein"@de .
+
+<https://uri.gbv.de/terminology/bk/71> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Soziologie"@de .
+
+<https://uri.gbv.de/terminology/bk/73> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Ethnologie, Volkskunde"@de .
+
+<https://uri.gbv.de/terminology/bk/74> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Geographie, Raumordnung, Städtebau"@de .
+
+<https://uri.gbv.de/terminology/bk/76> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Sport, Freizeit, Erholung"@de .
+
+<https://uri.gbv.de/terminology/bk/77> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Psychologie"@de .
+
+<https://uri.gbv.de/terminology/bk/79> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Sozialpädagogik, Sozialarbeit"@de .
+
+<https://uri.gbv.de/terminology/bk/80> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Pädagogik"@de .
+
+<https://uri.gbv.de/terminology/bk/81> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Bildungswesen"@de .
+
+<https://uri.gbv.de/terminology/bk/83> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Volkswirtschaft"@de .
+
+<https://uri.gbv.de/terminology/bk/85> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Betriebswirtschaft"@de .
+
+<https://uri.gbv.de/terminology/bk/86> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Recht"@de .
+
+<https://uri.gbv.de/terminology/bk/88> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Verwaltungslehre"@de .
+
+<https://uri.gbv.de/terminology/bk/89> a skos:Concept ;
+    skos:notation "None" ;
+    skos:prefLabel "Politologie"@de .
+
