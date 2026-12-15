@@ -4,3 +4,6 @@ __pycache__
 data/trainingset.csv
 data/*.gz
 results
+classifier/models/default**
+classifier/models/b200**
+classifier/models/k10pre**

@@ -10,6 +10,5 @@ RUN grep -v -i '^torch' requirements.txt > /tmp/req.txt \
     && pip install --no-cache-dir -r /tmp/req.txt
 
 COPY scripts/ ./scripts/
-COPY decision-model/ ./decision-model/
 
-CMD ["python", "scripts/train_bk_classifier.py", "--help"]
+CMD ["python", "train_bk_classifier.py", "--help"]
