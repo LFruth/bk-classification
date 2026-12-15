@@ -1,0 +1,72 @@
+# GPU training and evaluation services.
+# Data and trained models are mounted from the host; the HF base-model
+# download is cached in the named volume hf-cache.
+# The train service auto-detects the number of GPUs and launches DDP via
+# torchrun; with a single GPU it runs a plain python process (no NCCL).
+
+services:
+  train:
+    build: .
+    image: classifier
+    gpus: 
+    - driver: nvidia
+      device_ids: ["4", "5"]
+    shm_size: "8gb"
+    volumes:
+      - ./data-pipeline/data:/app/data
+      - ./classifier/models:/app/models
+      - hf-cache:/root/.cache/huggingface
+    command: >
+      bash -c "NGPU=$$(nvidia-smi -L | wc -l);
+      if [ $$NGPU -lt 1 ]; then NGPU=1; fi;
+      torchrun --nproc_per_node=$$NGPU classifier/train_bk_classifier.py"
+
+  eval:
+    build: .
+    image: classifier
+    gpus: 
+    - driver: nvidia
+      device_ids: ["4", "5"]
+    shm_size: "8gb"
+    volumes:
+      - ./data-pipeline/data:/app/data
+      - ./classifier/models:/app/models
+      - hf-cache:/root/.cache/huggingface
+    command: python classifier/eval_model.py
+
+  # Kev decision model server (System One API). The model is set once via KEV_MODEL in
+  # kev-server.Dockerfile (default kev-9b, ~17 GB of GPU memory); override one-off for an
+  # 80 GB GPU: docker compose run --rm -e KEV_MODEL=jaredpalmer/kev-27b kev.
+  # Start detached before the eval run: docker compose up -d kev
+  kev:
+    build:
+      context: .
+      dockerfile: kev-classifier/kev-server.Dockerfile
+    image: kev-server
+    gpus: 
+    - driver: nvidia
+      device_ids: ["5"]
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+
+  # Kev decision model (rank-then-verify) evaluation on one or more labelled eval CSVs;
+  # KEV_URL points the client at the kev service inside the compose network (127.0.0.1
+  # would be the container itself). Outputs are written into the mounted code folder
+  # (<eval-file-stem>_rank_verify_report.md / _results.json / _predictions.csv).
+  eval-decision-model:
+    build: .
+    image: bk-classifier
+    gpus: 
+    - driver: nvidia
+      device_ids: ["4"]
+    shm_size: "8gb"
+    volumes:
+      - ./data-pipeline/data:/app/data
+      - ./kev-classifier:/app/kev-classifier
+      - hf-cache:/root/.cache/huggingface
+    environment:
+      - KEV_URL=http://kev:8008
+    command: python kev-classifier/eval_decision_model.py
+
+volumes:
+  hf-cache:
