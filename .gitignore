@@ -7,3 +7,4 @@ results
 classifier/models/default**
 classifier/models/b200**
 classifier/models/k10pre**
+data-pipeline/data/
