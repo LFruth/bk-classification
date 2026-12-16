@@ -1,0 +1,56 @@
+{
+  "baseline": "random_baseline",
+  "eval_file": "C:\\Users\\ba3ev2\\Local Folders\\My Local Files\\repos\\T+ subject classification\\base-bk-classification\\data\\registry_eval.csv",
+  "seed": 42,
+  "n_rows": 388,
+  "strategies": {
+    "uniform": {
+      "metrics": {
+        "f1_micro": 0.016091954022988506,
+        "f1_macro": 0.0026467378458264455,
+        "f1_macro_present": 0.00635217082998347,
+        "precision_micro": 0.016166281755196306,
+        "precision_macro": 0.0172275641025641,
+        "recall_micro": 0.016018306636155607,
+        "recall_macro": 0.001559883081858375,
+        "jaccard_samples": 0.014175257731958763,
+        "jaccard_macro": 0.0013520099046414836,
+        "hamming_loss": 0.04596219931271478,
+        "exact_match": 0.010309278350515464,
+        "p_at_1_primary": 0.01288659793814433,
+        "p_at_2_primary": 0.030927835051546393,
+        "primary_hit_at_5": 0.08247422680412371,
+        "primary_hit_at_10": 0.18814432989690721,
+        "precision_at_5": 0.02164948453608248,
+        "precision_at_10": 0.023453608247422642,
+        "recall_at_5": 0.08634020618556701,
+        "recall_at_10": 0.1950171821305842,
+        "mrr": 0.0920044015592007
+      }
+    },
+    "weighted": {
+      "metrics": {
+        "f1_micro": 0.27033218785796104,
+        "f1_macro": 0.027847172723045058,
+        "f1_macro_present": 0.05708670408224238,
+        "precision_micro": 0.2706422018348624,
+        "precision_macro": 0.029823943484948625,
+        "recall_micro": 0.2700228832951945,
+        "recall_macro": 0.026581699244431493,
+        "jaccard_samples": 0.25300687285223367,
+        "jaccard_macro": 0.016592887800502318,
+        "hamming_loss": 0.040042745788282624,
+        "exact_match": 0.2036082474226804,
+        "p_at_1_primary": 0.26288659793814434,
+        "p_at_2_primary": 0.45618556701030927,
+        "primary_hit_at_5": 0.7422680412371134,
+        "primary_hit_at_10": 0.9097938144329897,
+        "precision_at_5": 0.16134020618556782,
+        "precision_at_10": 0.10128865979381509,
+        "recall_at_5": 0.740979381443299,
+        "recall_at_10": 0.9110824742268041,
+        "mrr": 0.4880033325027897
+      }
+    }
+  }
+}

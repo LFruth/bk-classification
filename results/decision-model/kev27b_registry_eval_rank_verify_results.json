@@ -1,0 +1,228 @@
+{
+  "model": "kev-rank-verify (flat, choice ranking + noul verification)",
+  "eval_file": "data/registry_eval.csv",
+  "n_rows": 388,
+  "topk": 10,
+  "threshold": null,
+  "kev_url": "http://kev:8008",
+  "metrics": {
+    "f1_micro": 0.5378304466727438,
+    "f1_macro": 0.2513432865633606,
+    "f1_macro_present": 0.35188060118870473,
+    "precision_micro": 0.44696969696969696,
+    "precision_macro": 0.2153142930632351,
+    "recall_micro": 0.6750572082379863,
+    "recall_macro": 0.3585337986960346,
+    "jaccard_samples": 0.5018470790378007,
+    "jaccard_macro": 0.18092497945404848,
+    "hamming_loss": 0.046667893961708395,
+    "exact_match": 0.3324742268041237,
+    "p_at_1_primary": 0.5592783505154639,
+    "p_at_2_primary": 0.6907216494845361,
+    "primary_hit_at_5": 0.7551546391752577,
+    "primary_hit_at_10": 0.788659793814433,
+    "precision_at_5": 0.170103092783506,
+    "precision_at_10": 0.08943298969072211,
+    "recall_at_5": 0.7508591065292097,
+    "recall_at_10": 0.7882302405498283,
+    "mrr": 0.6761649075437735
+  },
+  "per_class": [
+    {
+      "key": "02.00",
+      "support": 5,
+      "precision": 0.09090909090909091,
+      "recall": 0.2,
+      "f1": 0.12500000000000003
+    },
+    {
+      "key": "06.00",
+      "support": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "08.00",
+      "support": 25,
+      "precision": 0.782608695652174,
+      "recall": 0.72,
+      "f1": 0.7499999999999999
+    },
+    {
+      "key": "10.00",
+      "support": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "11.00",
+      "support": 38,
+      "precision": 0.3595505617977528,
+      "recall": 0.8421052631578947,
+      "f1": 0.5039370078740157
+    },
+    {
+      "key": "15.00",
+      "support": 181,
+      "precision": 0.6414342629482072,
+      "recall": 0.8895027624309392,
+      "f1": 0.7453703703703702
+    },
+    {
+      "key": "17.00",
+      "support": 27,
+      "precision": 0.21739130434782608,
+      "recall": 0.7407407407407407,
+      "f1": 0.33613445378151263
+    },
+    {
+      "key": "18.00",
+      "support": 33,
+      "precision": 0.36585365853658536,
+      "recall": 0.9090909090909091,
+      "f1": 0.5217391304347826
+    },
+    {
+      "key": "20.00",
+      "support": 89,
+      "precision": 0.42105263157894735,
+      "recall": 0.0898876404494382,
+      "f1": 0.14814814814814814
+    },
+    {
+      "key": "21.00",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "24.00",
+      "support": 15,
+      "precision": 0.7,
+      "recall": 0.9333333333333333,
+      "f1": 0.8
+    },
+    {
+      "key": "30.00",
+      "support": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "31.00",
+      "support": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "33.00",
+      "support": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+    },
+    {
+      "key": "39.00",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "42.00",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "44.00",
+      "support": 2,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    {
+      "key": "54.00",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "56.00",
+      "support": 2,
+      "precision": 0.2,
+      "recall": 0.5,
+      "f1": 0.28571428571428575
+    },
+    {
+      "key": "70.00",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "71.00",
+      "support": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+    },
+    {
+      "key": "73.00",
+      "support": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "74.00",
+      "support": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "81.00",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "83.00",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "85.00",
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "key": "86.00",
+      "support": 7,
+      "precision": 0.5,
+      "recall": 0.7142857142857143,
+      "f1": 0.588235294117647
+    },
+    {
+      "key": "89.00",
+      "support": 2,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4
+    }
+  ]
+}

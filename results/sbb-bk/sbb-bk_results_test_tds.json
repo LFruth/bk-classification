@@ -1,0 +1,73 @@
+{
+  "csv_file": "data/test.csv",
+  "pred_file": "data/preds_test_tds.jsonl",
+  "documents": 10211,
+  "no_gold": 0,
+  "empty_prediction": 1,
+  "ranking": {
+    "p_at_1_primary": 0.5797669180295759,
+    "p_at_2_primary": 0.7083537361668789,
+    "primary_hit_at_5": 0.8069728723925179,
+    "primary_hit_at_10": 0.8521202624620507,
+    "precision_at_5": 0.17044363921263816,
+    "precision_at_10": 0.09018705317795853,
+    "recall_at_5": 0.8115773838670718,
+    "recall_at_10": 0.8569679757124673,
+    "mrr": 0.6995335231477572
+  },
+  "set_metrics": {
+    "top_1": {
+      "f1_micro": 0.5860708343237462,
+      "f1_macro": 0.33943892128835135,
+      "f1_macro_present": 0.36206818270757485,
+      "precision_micro": 0.6037218413320274,
+      "precision_macro": 0.3534398206580263,
+      "recall_micro": 0.5694226327944573,
+      "recall_macro": 0.39387125338085166,
+      "jaccard_samples": 0.5843355205170894,
+      "jaccard_macro": 0.23825771306928376,
+      "hamming_loss": 0.017764747168086705,
+      "exact_match": 0.5673293507002253
+    },
+    "top_2": {
+      "f1_micro": 0.4851976316210594,
+      "f1_macro": 0.2567450076850919,
+      "f1_macro_present": 0.2738613415307647,
+      "precision_micro": 0.3712047012732615,
+      "precision_macro": 0.18875291666214214,
+      "recall_micro": 0.7002309468822171,
+      "recall_macro": 0.5707480504685392,
+      "jaccard_samples": 0.36482388274083505,
+      "jaccard_macro": 0.16694856278330214,
+      "hamming_loss": 0.03281795775797343,
+      "exact_match": 0.01057682890999902
+    },
+    "top_3": {
+      "f1_micro": 0.3934386684356531,
+      "f1_macro": 0.19882816303603199,
+      "f1_macro_present": 0.21208337390510074,
+      "precision_micro": 0.2662422461638916,
+      "precision_macro": 0.13378837081180772,
+      "recall_micro": 0.7533487297921478,
+      "recall_macro": 0.6593203568364112,
+      "jaccard_samples": 0.26314618688529173,
+      "jaccard_macro": 0.12508891984485015,
+      "hamming_loss": 0.051302924950217085,
+      "exact_match": 0.0003917344040740378
+    },
+    "top_5": {
+      "f1_micro": 0.2812767676767677,
+      "f1_macro": 0.14562841872382956,
+      "f1_macro_present": 0.15533697997208484,
+      "precision_micro": 0.17046033300685604,
+      "precision_macro": 0.09277673720794337,
+      "recall_micro": 0.8038799076212471,
+      "recall_macro": 0.7385873472380581,
+      "jaccard_samples": 0.16926423884606234,
+      "jaccard_macro": 0.08922050960307877,
+      "hamming_loss": 0.09073344106029445,
+      "exact_match": 0.0
+    }
+  },
+  "pred_k": "1,2,3,5"
+}

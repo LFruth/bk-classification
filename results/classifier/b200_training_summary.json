@@ -1,0 +1,1737 @@
+{
+  "run": "b200",
+  "model_name": "FacebookAI/xlm-roberta-base",
+  "tokenizer_name": "FacebookAI/xlm-roberta-base",
+  "loss": "asl",
+  "problem_type": "multi_label_classification",
+  "num_classes": 48,
+  "train_size": 82123,
+  "val_size": 10239,
+  "test_size": 10211,
+  "multi_label_rows": 10137,
+  "max_length": 512,
+  "use_subjects": true,
+  "subject_dropout": 0.5,
+  "threshold_floor": 0.1,
+  "weighted_loss": false,
+  "asl_class_weight": "none",
+  "asl_cb_beta": 0.999,
+  "history": {
+    "train": [
+      {
+        "epoch": 0.039,
+        "loss": 0.134636
+      },
+      {
+        "epoch": 0.078,
+        "loss": 0.119013
+      },
+      {
+        "epoch": 0.117,
+        "loss": 0.081339
+      },
+      {
+        "epoch": 0.156,
+        "loss": 0.060735
+      },
+      {
+        "epoch": 0.195,
+        "loss": 0.050311
+      },
+      {
+        "epoch": 0.234,
+        "loss": 0.043729
+      },
+      {
+        "epoch": 0.273,
+        "loss": 0.039797
+      },
+      {
+        "epoch": 0.312,
+        "loss": 0.037231
+      },
+      {
+        "epoch": 0.351,
+        "loss": 0.03478
+      },
+      {
+        "epoch": 0.39,
+        "loss": 0.033055
+      },
+      {
+        "epoch": 0.429,
+        "loss": 0.032771
+      },
+      {
+        "epoch": 0.467,
+        "loss": 0.031281
+      },
+      {
+        "epoch": 0.506,
+        "loss": 0.030604
+      },
+      {
+        "epoch": 0.545,
+        "loss": 0.029093
+      },
+      {
+        "epoch": 0.584,
+        "loss": 0.02754
+      },
+      {
+        "epoch": 0.623,
+        "loss": 0.026562
+      },
+      {
+        "epoch": 0.662,
+        "loss": 0.02532
+      },
+      {
+        "epoch": 0.701,
+        "loss": 0.024351
+      },
+      {
+        "epoch": 0.74,
+        "loss": 0.024288
+      },
+      {
+        "epoch": 0.779,
+        "loss": 0.023149
+      },
+      {
+        "epoch": 0.818,
+        "loss": 0.02231
+      },
+      {
+        "epoch": 0.857,
+        "loss": 0.022641
+      },
+      {
+        "epoch": 0.896,
+        "loss": 0.021973
+      },
+      {
+        "epoch": 0.935,
+        "loss": 0.022316
+      },
+      {
+        "epoch": 0.974,
+        "loss": 0.020922
+      },
+      {
+        "epoch": 1.013,
+        "loss": 0.019966
+      },
+      {
+        "epoch": 1.052,
+        "loss": 0.020389
+      },
+      {
+        "epoch": 1.091,
+        "loss": 0.019697
+      },
+      {
+        "epoch": 1.13,
+        "loss": 0.019723
+      },
+      {
+        "epoch": 1.169,
+        "loss": 0.019469
+      },
+      {
+        "epoch": 1.208,
+        "loss": 0.019795
+      },
+      {
+        "epoch": 1.247,
+        "loss": 0.019726
+      },
+      {
+        "epoch": 1.286,
+        "loss": 0.019095
+      },
+      {
+        "epoch": 1.325,
+        "loss": 0.018444
+      },
+      {
+        "epoch": 1.363,
+        "loss": 0.018772
+      },
+      {
+        "epoch": 1.402,
+        "loss": 0.018255
+      },
+      {
+        "epoch": 1.441,
+        "loss": 0.01822
+      },
+      {
+        "epoch": 1.48,
+        "loss": 0.018061
+      },
+      {
+        "epoch": 1.519,
+        "loss": 0.018169
+      },
+      {
+        "epoch": 1.558,
+        "loss": 0.01815
+      },
+      {
+        "epoch": 1.597,
+        "loss": 0.017988
+      },
+      {
+        "epoch": 1.636,
+        "loss": 0.017637
+      },
+      {
+        "epoch": 1.675,
+        "loss": 0.017187
+      },
+      {
+        "epoch": 1.714,
+        "loss": 0.017009
+      },
+      {
+        "epoch": 1.753,
+        "loss": 0.017173
+      },
+      {
+        "epoch": 1.792,
+        "loss": 0.016811
+      },
+      {
+        "epoch": 1.831,
+        "loss": 0.016905
+      },
+      {
+        "epoch": 1.87,
+        "loss": 0.016255
+      },
+      {
+        "epoch": 1.909,
+        "loss": 0.01678
+      },
+      {
+        "epoch": 1.948,
+        "loss": 0.015979
+      },
+      {
+        "epoch": 1.987,
+        "loss": 0.016637
+      },
+      {
+        "epoch": 2.026,
+        "loss": 0.015314
+      },
+      {
+        "epoch": 2.065,
+        "loss": 0.014913
+      },
+      {
+        "epoch": 2.104,
+        "loss": 0.015356
+      },
+      {
+        "epoch": 2.143,
+        "loss": 0.015253
+      },
+      {
+        "epoch": 2.182,
+        "loss": 0.014578
+      },
+      {
+        "epoch": 2.22,
+        "loss": 0.015376
+      },
+      {
+        "epoch": 2.259,
+        "loss": 0.015356
+      },
+      {
+        "epoch": 2.298,
+        "loss": 0.014907
+      },
+      {
+        "epoch": 2.337,
+        "loss": 0.014894
+      },
+      {
+        "epoch": 2.376,
+        "loss": 0.014612
+      },
+      {
+        "epoch": 2.415,
+        "loss": 0.014964
+      },
+      {
+        "epoch": 2.454,
+        "loss": 0.015074
+      },
+      {
+        "epoch": 2.493,
+        "loss": 0.014413
+      },
+      {
+        "epoch": 2.532,
+        "loss": 0.014418
+      },
+      {
+        "epoch": 2.571,
+        "loss": 0.014815
+      },
+      {
+        "epoch": 2.61,
+        "loss": 0.014484
+      },
+      {
+        "epoch": 2.649,
+        "loss": 0.014947
+      },
+      {
+        "epoch": 2.688,
+        "loss": 0.014689
+      },
+      {
+        "epoch": 2.727,
+        "loss": 0.01427
+      },
+      {
+        "epoch": 2.766,
+        "loss": 0.014379
+      },
+      {
+        "epoch": 2.805,
+        "loss": 0.014567
+      },
+      {
+        "epoch": 2.844,
+        "loss": 0.014504
+      },
+      {
+        "epoch": 2.883,
+        "loss": 0.014312
+      },
+      {
+        "epoch": 2.922,
+        "loss": 0.01464
+      },
+      {
+        "epoch": 2.961,
+        "loss": 0.015423
+      },
+      {
+        "epoch": 3.0,
+        "loss": 0.015468
+      },
+      {
+        "epoch": 3.039,
+        "loss": 0.013158
+      },
+      {
+        "epoch": 3.078,
+        "loss": 0.013851
+      },
+      {
+        "epoch": 3.116,
+        "loss": 0.012514
+      },
+      {
+        "epoch": 3.155,
+        "loss": 0.012953
+      },
+      {
+        "epoch": 3.194,
+        "loss": 0.012855
+      },
+      {
+        "epoch": 3.233,
+        "loss": 0.012917
+      },
+      {
+        "epoch": 3.272,
+        "loss": 0.013626
+      },
+      {
+        "epoch": 3.311,
+        "loss": 0.012679
+      },
+      {
+        "epoch": 3.35,
+        "loss": 0.013267
+      },
+      {
+        "epoch": 3.389,
+        "loss": 0.01271
+      },
+      {
+        "epoch": 3.428,
+        "loss": 0.013162
+      },
+      {
+        "epoch": 3.467,
+        "loss": 0.013151
+      },
+      {
+        "epoch": 3.506,
+        "loss": 0.013573
+      },
+      {
+        "epoch": 3.545,
+        "loss": 0.013351
+      },
+      {
+        "epoch": 3.584,
+        "loss": 0.013327
+      },
+      {
+        "epoch": 3.623,
+        "loss": 0.012174
+      },
+      {
+        "epoch": 3.662,
+        "loss": 0.013832
+      },
+      {
+        "epoch": 3.701,
+        "loss": 0.012485
+      },
+      {
+        "epoch": 3.74,
+        "loss": 0.012767
+      },
+      {
+        "epoch": 3.779,
+        "loss": 0.012215
+      },
+      {
+        "epoch": 3.818,
+        "loss": 0.012665
+      },
+      {
+        "epoch": 3.857,
+        "loss": 0.012952
+      },
+      {
+        "epoch": 3.896,
+        "loss": 0.013484
+      },
+      {
+        "epoch": 3.935,
+        "loss": 0.012584
+      },
+      {
+        "epoch": 3.974,
+        "loss": 0.012852
+      },
+      {
+        "epoch": 4.012,
+        "loss": 0.012873
+      },
+      {
+        "epoch": 4.051,
+        "loss": 0.010818
+      },
+      {
+        "epoch": 4.09,
+        "loss": 0.011354
+      },
+      {
+        "epoch": 4.129,
+        "loss": 0.012259
+      },
+      {
+        "epoch": 4.168,
+        "loss": 0.011052
+      },
+      {
+        "epoch": 4.207,
+        "loss": 0.011711
+      },
+      {
+        "epoch": 4.246,
+        "loss": 0.011863
+      },
+      {
+        "epoch": 4.285,
+        "loss": 0.01102
+      },
+      {
+        "epoch": 4.324,
+        "loss": 0.011936
+      },
+      {
+        "epoch": 4.363,
+        "loss": 0.012646
+      },
+      {
+        "epoch": 4.402,
+        "loss": 0.011223
+      },
+      {
+        "epoch": 4.441,
+        "loss": 0.011364
+      },
+      {
+        "epoch": 4.48,
+        "loss": 0.011833
+      },
+      {
+        "epoch": 4.519,
+        "loss": 0.012303
+      },
+      {
+        "epoch": 4.558,
+        "loss": 0.011747
+      },
+      {
+        "epoch": 4.597,
+        "loss": 0.011324
+      },
+      {
+        "epoch": 4.636,
+        "loss": 0.011021
+      },
+      {
+        "epoch": 4.675,
+        "loss": 0.012006
+      },
+      {
+        "epoch": 4.714,
+        "loss": 0.011696
+      },
+      {
+        "epoch": 4.753,
+        "loss": 0.011655
+      },
+      {
+        "epoch": 4.792,
+        "loss": 0.011607
+      },
+      {
+        "epoch": 4.831,
+        "loss": 0.011558
+      },
+      {
+        "epoch": 4.869,
+        "loss": 0.011459
+      },
+      {
+        "epoch": 4.908,
+        "loss": 0.011038
+      },
+      {
+        "epoch": 4.947,
+        "loss": 0.011254
+      },
+      {
+        "epoch": 4.986,
+        "loss": 0.011479
+      },
+      {
+        "epoch": 5.025,
+        "loss": 0.010471
+      },
+      {
+        "epoch": 5.064,
+        "loss": 0.010265
+      },
+      {
+        "epoch": 5.103,
+        "loss": 0.010536
+      },
+      {
+        "epoch": 5.142,
+        "loss": 0.009689
+      },
+      {
+        "epoch": 5.181,
+        "loss": 0.010101
+      },
+      {
+        "epoch": 5.22,
+        "loss": 0.010256
+      },
+      {
+        "epoch": 5.259,
+        "loss": 0.010237
+      },
+      {
+        "epoch": 5.298,
+        "loss": 0.00996
+      },
+      {
+        "epoch": 5.337,
+        "loss": 0.010052
+      },
+      {
+        "epoch": 5.376,
+        "loss": 0.009898
+      },
+      {
+        "epoch": 5.415,
+        "loss": 0.010544
+      },
+      {
+        "epoch": 5.454,
+        "loss": 0.010055
+      },
+      {
+        "epoch": 5.493,
+        "loss": 0.009614
+      },
+      {
+        "epoch": 5.532,
+        "loss": 0.010595
+      },
+      {
+        "epoch": 5.571,
+        "loss": 0.010491
+      },
+      {
+        "epoch": 5.61,
+        "loss": 0.010137
+      },
+      {
+        "epoch": 5.649,
+        "loss": 0.010577
+      },
+      {
+        "epoch": 5.688,
+        "loss": 0.010226
+      },
+      {
+        "epoch": 5.727,
+        "loss": 0.009925
+      },
+      {
+        "epoch": 5.765,
+        "loss": 0.010356
+      },
+      {
+        "epoch": 5.804,
+        "loss": 0.010036
+      },
+      {
+        "epoch": 5.843,
+        "loss": 0.010568
+      },
+      {
+        "epoch": 5.882,
+        "loss": 0.009811
+      },
+      {
+        "epoch": 5.921,
+        "loss": 0.010683
+      },
+      {
+        "epoch": 5.96,
+        "loss": 0.01023
+      },
+      {
+        "epoch": 5.999,
+        "loss": 0.010133
+      },
+      {
+        "epoch": 6.038,
+        "loss": 0.008605
+      },
+      {
+        "epoch": 6.077,
+        "loss": 0.009006
+      },
+      {
+        "epoch": 6.116,
+        "loss": 0.009555
+      },
+      {
+        "epoch": 6.155,
+        "loss": 0.008959
+      },
+      {
+        "epoch": 6.194,
+        "loss": 0.009372
+      },
+      {
+        "epoch": 6.233,
+        "loss": 0.009202
+      },
+      {
+        "epoch": 6.272,
+        "loss": 0.009122
+      },
+      {
+        "epoch": 6.311,
+        "loss": 0.008958
+      },
+      {
+        "epoch": 6.35,
+        "loss": 0.0086
+      },
+      {
+        "epoch": 6.389,
+        "loss": 0.009257
+      },
+      {
+        "epoch": 6.428,
+        "loss": 0.009171
+      },
+      {
+        "epoch": 6.467,
+        "loss": 0.008909
+      },
+      {
+        "epoch": 6.506,
+        "loss": 0.009401
+      },
+      {
+        "epoch": 6.545,
+        "loss": 0.009001
+      },
+      {
+        "epoch": 6.584,
+        "loss": 0.009487
+      },
+      {
+        "epoch": 6.623,
+        "loss": 0.009073
+      },
+      {
+        "epoch": 6.661,
+        "loss": 0.009125
+      },
+      {
+        "epoch": 6.7,
+        "loss": 0.009291
+      },
+      {
+        "epoch": 6.739,
+        "loss": 0.00854
+      },
+      {
+        "epoch": 6.778,
+        "loss": 0.008619
+      },
+      {
+        "epoch": 6.817,
+        "loss": 0.009177
+      },
+      {
+        "epoch": 6.856,
+        "loss": 0.00888
+      },
+      {
+        "epoch": 6.895,
+        "loss": 0.008754
+      },
+      {
+        "epoch": 6.934,
+        "loss": 0.008968
+      },
+      {
+        "epoch": 6.973,
+        "loss": 0.009121
+      },
+      {
+        "epoch": 7.012,
+        "loss": 0.00887
+      },
+      {
+        "epoch": 7.051,
+        "loss": 0.007792
+      },
+      {
+        "epoch": 7.09,
+        "loss": 0.007967
+      },
+      {
+        "epoch": 7.129,
+        "loss": 0.007669
+      },
+      {
+        "epoch": 7.168,
+        "loss": 0.007919
+      },
+      {
+        "epoch": 7.207,
+        "loss": 0.007995
+      },
+      {
+        "epoch": 7.246,
+        "loss": 0.007735
+      },
+      {
+        "epoch": 7.285,
+        "loss": 0.007549
+      },
+      {
+        "epoch": 7.324,
+        "loss": 0.008476
+      },
+      {
+        "epoch": 7.363,
+        "loss": 0.007769
+      },
+      {
+        "epoch": 7.402,
+        "loss": 0.007664
+      },
+      {
+        "epoch": 7.441,
+        "loss": 0.0079
+      },
+      {
+        "epoch": 7.48,
+        "loss": 0.008071
+      },
+      {
+        "epoch": 7.519,
+        "loss": 0.008318
+      },
+      {
+        "epoch": 7.557,
+        "loss": 0.008038
+      },
+      {
+        "epoch": 7.596,
+        "loss": 0.008272
+      },
+      {
+        "epoch": 7.635,
+        "loss": 0.007484
+      },
+      {
+        "epoch": 7.674,
+        "loss": 0.007263
+      },
+      {
+        "epoch": 7.713,
+        "loss": 0.008021
+      },
+      {
+        "epoch": 7.752,
+        "loss": 0.007518
+      },
+      {
+        "epoch": 7.791,
+        "loss": 0.008278
+      },
+      {
+        "epoch": 7.83,
+        "loss": 0.007645
+      },
+      {
+        "epoch": 7.869,
+        "loss": 0.007951
+      },
+      {
+        "epoch": 7.908,
+        "loss": 0.007829
+      },
+      {
+        "epoch": 7.947,
+        "loss": 0.007923
+      },
+      {
+        "epoch": 7.986,
+        "loss": 0.007655
+      },
+      {
+        "epoch": 8.025,
+        "loss": 0.006901
+      },
+      {
+        "epoch": 8.064,
+        "loss": 0.007048
+      },
+      {
+        "epoch": 8.103,
+        "loss": 0.006875
+      },
+      {
+        "epoch": 8.142,
+        "loss": 0.007082
+      },
+      {
+        "epoch": 8.181,
+        "loss": 0.006876
+      },
+      {
+        "epoch": 8.22,
+        "loss": 0.007238
+      },
+      {
+        "epoch": 8.259,
+        "loss": 0.006723
+      },
+      {
+        "epoch": 8.298,
+        "loss": 0.00691
+      },
+      {
+        "epoch": 8.337,
+        "loss": 0.007206
+      },
+      {
+        "epoch": 8.376,
+        "loss": 0.006728
+      },
+      {
+        "epoch": 8.414,
+        "loss": 0.007018
+      },
+      {
+        "epoch": 8.453,
+        "loss": 0.006697
+      },
+      {
+        "epoch": 8.492,
+        "loss": 0.007179
+      },
+      {
+        "epoch": 8.531,
+        "loss": 0.006661
+      },
+      {
+        "epoch": 8.57,
+        "loss": 0.006346
+      },
+      {
+        "epoch": 8.609,
+        "loss": 0.006651
+      },
+      {
+        "epoch": 8.648,
+        "loss": 0.007171
+      },
+      {
+        "epoch": 8.687,
+        "loss": 0.006522
+      },
+      {
+        "epoch": 8.726,
+        "loss": 0.0068
+      },
+      {
+        "epoch": 8.765,
+        "loss": 0.007046
+      },
+      {
+        "epoch": 8.804,
+        "loss": 0.007289
+      },
+      {
+        "epoch": 8.843,
+        "loss": 0.007038
+      },
+      {
+        "epoch": 8.882,
+        "loss": 0.006619
+      },
+      {
+        "epoch": 8.921,
+        "loss": 0.006883
+      },
+      {
+        "epoch": 8.96,
+        "loss": 0.007078
+      },
+      {
+        "epoch": 8.999,
+        "loss": 0.007354
+      }
+    ],
+    "eval": [
+      {
+        "epoch": 1.0,
+        "eval_loss": 0.017364,
+        "eval_f1_micro": 0.6709,
+        "eval_f1_macro": 0.1873
+      },
+      {
+        "epoch": 2.0,
+        "eval_loss": 0.014127,
+        "eval_f1_micro": 0.7253,
+        "eval_f1_macro": 0.4372
+      },
+      {
+        "epoch": 3.0,
+        "eval_loss": 0.01358,
+        "eval_f1_micro": 0.7294,
+        "eval_f1_macro": 0.4705
+      },
+      {
+        "epoch": 4.0,
+        "eval_loss": 0.012585,
+        "eval_f1_micro": 0.7558,
+        "eval_f1_macro": 0.4867
+      },
+      {
+        "epoch": 5.0,
+        "eval_loss": 0.012675,
+        "eval_f1_micro": 0.7562,
+        "eval_f1_macro": 0.5074
+      },
+      {
+        "epoch": 6.0,
+        "eval_loss": 0.012995,
+        "eval_f1_micro": 0.7603,
+        "eval_f1_macro": 0.5397
+      },
+      {
+        "epoch": 7.0,
+        "eval_loss": 0.013793,
+        "eval_f1_micro": 0.7639,
+        "eval_f1_macro": 0.5473
+      },
+      {
+        "epoch": 8.0,
+        "eval_loss": 0.013616,
+        "eval_f1_micro": 0.7667,
+        "eval_f1_macro": 0.5297
+      },
+      {
+        "epoch": 9.0,
+        "eval_loss": 0.013906,
+        "eval_f1_micro": 0.7668,
+        "eval_f1_macro": 0.5338
+      }
+    ]
+  },
+  "label2id": {
+    "01.00": 0,
+    "02.00": 1,
+    "05.00": 2,
+    "06.00": 3,
+    "08.00": 4,
+    "10.00": 5,
+    "11.00": 6,
+    "15.00": 7,
+    "17.00": 8,
+    "18.00": 9,
+    "20.00": 10,
+    "21.00": 11,
+    "24.00": 12,
+    "30.00": 13,
+    "31.00": 14,
+    "33.00": 15,
+    "35.00": 16,
+    "38.00": 17,
+    "39.00": 18,
+    "42.00": 19,
+    "43.00": 20,
+    "44.00": 21,
+    "46.00": 22,
+    "48.00": 23,
+    "49.00": 24,
+    "50.00": 25,
+    "51.00": 26,
+    "52.00": 27,
+    "53.00": 28,
+    "54.00": 29,
+    "55.00": 30,
+    "56.00": 31,
+    "57.00": 32,
+    "58.00": 33,
+    "70.00": 34,
+    "71.00": 35,
+    "73.00": 36,
+    "74.00": 37,
+    "76.00": 38,
+    "77.00": 39,
+    "79.00": 40,
+    "80.00": 41,
+    "81.00": 42,
+    "83.00": 43,
+    "85.00": 44,
+    "86.00": 45,
+    "88.00": 46,
+    "89.00": 47
+  },
+  "classes": [
+    {
+      "key": "01.00",
+      "label": "Allgemeines",
+      "description": "Allgemeines: Bibliographie, Allgemeine Nachschlagewerke, Biographie, biographisches Nachschlagewerk, Allgemeine Sammelwerke",
+      "train_samples": 5403
+    },
+    {
+      "key": "02.00",
+      "label": "Wissenschaft und Kultur allgemein: Allgemeines",
+      "description": "Wissenschaft und Kultur allgemein: Allgemeines: Geschichte der Wissenschaft und Kultur, Wissenschaftstheorie, Wissenschaft und Gesellschaft, Wissenschaftspraxis, Organisation von Wissenschaft und Kultur, Wissenschaftspolitik, Kulturpolitik, Wissenschaftliche und kulturelle Zusammenarbeit, Wissenschaftsinformation, Museumskunde, Futurologie, Esoterik, Freimaurerei, Wissenschaft und Kultur allgemein",
+      "train_samples": 240
+    },
+    {
+      "key": "05.00",
+      "label": "Kommunikationswissenschaft: Allgemeines",
+      "description": "Kommunikationswissenschaft: Allgemeines: Geschichte der Kommunikationswissenschaft, Kommunikationstheorie, Ausbildung, Beruf, Organisationen, Kommunikationsprozesse, Kommunikation und Gesellschaft, Massenkommunikation, Massenmedien, Nachrichtenwesen, Kommunikationswissenschaft",
+      "train_samples": 265
+    },
+    {
+      "key": "06.00",
+      "label": "Information und Dokumentation: Allgemeines",
+      "description": "Information und Dokumentation: Allgemeines: Geschichte des Informations- und Dokumentationswesens, Ausbildung, Beruf, Organisationen, Handschriftenkunde, Buchwesen, Bibliothekswesen, Dokumentationswesen, Archive, Archivkunde, Information und Dokumentation",
+      "train_samples": 679
+    },
+    {
+      "key": "08.00",
+      "label": "Philosophie: Allgemeines",
+      "description": "Philosophie: Allgemeines: Grundlagen und Methoden der Philosophie, Ausbildung, Beruf, Organisationen, Nichtwestliche Philosophie, Geschichte der westlichen Philosophie, Systematische Philosophie, Philosophie",
+      "train_samples": 311
+    },
+    {
+      "key": "10.00",
+      "label": "Geisteswissenschaften allgemein: Allgemeines",
+      "description": "Geisteswissenschaften allgemein: Allgemeines: Geschichte der Geisteswissenschaften, Philosophie und Theorie der Geisteswissenschaften, Methoden und Techniken der geisteswissenschaftlichen Forschung, Ausbildung, Beruf, Organisationen, Geisteswissenschaften allgemein",
+      "train_samples": 205
+    },
+    {
+      "key": "11.00",
+      "label": "Theologie, Religionswissenschaft: Allgemeines",
+      "description": "Theologie, Religionswissenschaft: Allgemeines: Systematische Religionswissenschaft, Antike Religionen, Judentum, Bibel, Kirchengeschichte, Dogmengeschichte, Systematische Theologie, Praktische Theologie, Islam, Chinesische Religionen, Schintoismus, Indische Religionen, Neue religiöse Bewegungen, Sekten, Sonstige Religionen, Theologie, Religionswissenschaft",
+      "train_samples": 486
+    },
+    {
+      "key": "15.00",
+      "label": "Geschichte: Allgemeines",
+      "description": "Geschichte: Allgemeines: Historiographie, Theorie und Methoden der Geschichtswissenschaft, Ausbildung, Beruf, Organisationen, Politische Geschichte, Kulturgeschichte, Sozialgeschichte, Wirtschaftsgeschichte, Historische Hilfswissenschaften, Archäologie, Vor- und Frühgeschichte, Allgemeine Weltgeschichte, Geschichte großer Gebietsräume, Geschichte der Entdeckungen, Erster Weltkrieg, Zweiter Weltkrieg, Alte Geschichte, Byzantinisches Reich, Europäische Geschichte in Mittelalter und Neuzeit, Deutsche Geschichte, Schweiz, Österreich-Ungarn, Österreich, Tschechien, Slowakei, Ungarn, Skandinavien, Nordeuropa, Belgien, Niederlande, Luxemburg, Großbritannien, Irland, Frankreich, Spanien, Portugal, Italien, Türkei, Griechenland, Balkanstaaten, Osteuropa, Asien, Amerika, Afrika, Australien, Neuseeland, Ozeanien, Geschichte des jüdischen Volkes außerhalb des Staates Israel, Geschichte",
+      "train_samples": 2475
+    },
+    {
+      "key": "17.00",
+      "label": "Sprach- und Literaturwissenschaft: Allgemeines",
+      "description": "Sprach- und Literaturwissenschaft: Allgemeines: Geschichte der Sprach- und Literaturwissenschaft, Theorie und Methoden der Sprach- und Literaturwissenschaft, Ausbildung, Beruf, Organisationen, Sprachwissenschaft, Literaturwissenschaft",
+      "train_samples": 1243
+    },
+    {
+      "key": "18.00",
+      "label": "Einzelne Sprachen und Literaturen allgemein",
+      "description": "Einzelne Sprachen und Literaturen allgemein: Indianersprachen und -literaturen, Eskimosprachen und -literaturen, Afrikanische Sprachen und Literaturen, Austronesische Sprachen und Literaturen, australische Sprachen und Literaturen, Künstliche Weltsprachen, Sonstige Sprachen und Literaturen, Indogermanische Sprachen und Literaturen, Hamito-semitische Sprachen und Literaturen, Uralaltaische Sprachen und Literaturen, Chinesische Sprache und Literatur, Japanische Sprache und Literatur, Sonstige asiatische Sprachen und Literaturen",
+      "train_samples": 727
+    },
+    {
+      "key": "20.00",
+      "label": "Kunstwissenschaften: Allgemeines",
+      "description": "Kunstwissenschaften: Allgemeines: Geschichte der Kunstwissenschaften, Methoden und Techniken der Kunstwissenschaften, Ausbildung, Beruf, Organisationen, Kunst in Beziehung zu anderen Wissenschaftsgebieten, Ikonographie, Kunstgeschichte, Kunstwissenschaften",
+      "train_samples": 718
+    },
+    {
+      "key": "21.00",
+      "label": "Malerei: Allgemeines",
+      "description": "Malerei: Allgemeines: Maltechnik, Malmaterial, Geschichte der Malerei, Zeichnung, Graphik, Photographie, Bildhauerei, Baugeschichte, Kunsthandwerk, Kunstgewerbe, Mediale Kunst, Sonstige Kunstformen",
+      "train_samples": 383
+    },
+    {
+      "key": "24.00",
+      "label": "Theater, Film, Musik: Allgemeines",
+      "description": "Theater, Film, Musik: Allgemeines: Darstellende Künstler, Theater, Systematische Theaterwissenschaft, Theatergeschichte, Theatereinrichtung, Bühnentechnik, Theatersoziologie, Theaterpsychologie, Schauspielkunst, Tanzkunst, Bewegungskunst, Kleinkunst, Kabarett, Revue, Puppenspiel, Marionettenspiel, Varieté, Zirkus, Film, Fernsehen, Hörfunk, Musik, Systematische Musikwissenschaft, Historische Musikwissenschaft, Komponisten, Musiker, Sänger, Musikformen, Musikgattungen, Musiktheorie, Musikinstrumente und ihre Musik, Gesangskunst, Theater, Film, Musik",
+      "train_samples": 458
+    },
+    {
+      "key": "30.00",
+      "label": "Naturwissenschaften allgemein: Allgemeines",
+      "description": "Naturwissenschaften allgemein: Allgemeines: Geschichte der Naturwissenschaften, Philosophie und Theorie der Naturwissenschaften, Methoden und Techniken in den Naturwissenschaften, Ausbildung, Beruf, Organisationen, Systemtheorie, Nichtlineare Dynamik, Naturwissenschaften in Beziehung zu anderen Fachgebieten, Naturwissenschaften allgemein",
+      "train_samples": 2735
+    },
+    {
+      "key": "31.00",
+      "label": "Mathematik: Allgemeines",
+      "description": "Mathematik: Allgemeines: Geschichte der Mathematik, Philosophie und Wissenschaftstheorie der Mathematik, Ausbildung, Beruf, Organisationen, Unterhaltungsmathematik, Mathematische Logik, Mengenlehre, Ordnungen, allgemeine mathematische Systeme, Kombinatorik, Graphentheorie, Zahlentheorie, Algebra, Topologische Gruppen, Liegruppen, Harmonische Analyse, Analysis, Geometrie, Topologie, Wahrscheinlichkeitsrechnung, Mathematische Statistik, Numerische Mathematik, Fuzzy-Mengen, Fuzzy-Theorie, Angewandte Mathematik, Mathematik",
+      "train_samples": 2218
+    },
+    {
+      "key": "33.00",
+      "label": "Physik: Allgemeines",
+      "description": "Physik: Allgemeines: Geschichte der Physik, Philosophie der Physik, Physikalische Einheiten, Physikalische Konstanten, Ausbildung, Beruf, Organisationen, Experimentalphysik, Mathematische Methoden der Physik, Spektroskopie, Physik unter besonderen Bedingungen, Theoretische Physik, Moderne Physik, Atomphysik, Molekülphysik, Quantenoptik, nichtlineare Optik, Kernphysik, Physik der Elementarteilchen und Felder, Kondensierte Materie, Plasmaphysik, Physik in Beziehung zu anderen Fachgebieten, Physik",
+      "train_samples": 7915
+    },
+    {
+      "key": "35.00",
+      "label": "Chemie: Allgemeines",
+      "description": "Chemie: Allgemeines: Geschichte der Chemie, Philosophie der Chemie, Ausbildung, Beruf, Organisationen, Mathematische Chemie, chemische Statistik, Computeranwendungen, Chemisches Labor, chemische Methoden, Sicherheit im Labor, Physikalische Chemie, Analytische Chemie, Anorganische Chemie, Organische Chemie, Biochemie, Makromolekulare Chemie, Festkörperchemie, Chemie",
+      "train_samples": 4317
+    },
+    {
+      "key": "38.00",
+      "label": "Geowissenschaften: Allgemeines",
+      "description": "Geowissenschaften: Allgemeines: Geschichte der Geowissenschaften, Methoden und Techniken der Geowissenschaften, Ausbildung, Beruf, Organisationen, Physische Geographie, Geologie, Bodenkunde, Geophysik, Meteorologie, Hydrologie, Ozeanologie, Ozeanographie, Umweltgeologie, Geoökologie, Geowissenschaften",
+      "train_samples": 3096
+    },
+    {
+      "key": "39.00",
+      "label": "Astronomie: Allgemeines",
+      "description": "Astronomie: Allgemeines: Geschichte der Astronomie, Philosophie und Theorie der Astronomie, Ausbildung, Beruf, Organisationen, Praktische Astronomie, Theoretische Astronomie, Kosmologie, Sternsysteme, Sterne, Sonnensystem, Astronomie",
+      "train_samples": 685
+    },
+    {
+      "key": "42.00",
+      "label": "Biologie: Allgemeines",
+      "description": "Biologie: Allgemeines: Geschichte der Biologie, Philosophie und Theorie der Biologie, Methoden und Techniken der Biologie, Ausbildung, Beruf, Organisationen, Naturgeschichte, Biogeographie, Theoretische Biologie, Biomathematik, Biokybernetik, Biophysik, Molekularbiologie, Strahlenbiologie, Zellbiologie, Allgemeine Physiologie, Physiologie der Enzyme, Hormone, Sekrete, Genetik, Evolution, Exobiologie, Entwicklungsbiologie, Spezielle Biologie, Mikrobiologie, Virologie, Protistologie, Parasitologie, Botanik, Zoologie, Ökologie, Biologie",
+      "train_samples": 6250
+    },
+    {
+      "key": "43.00",
+      "label": "Umweltforschung, Umweltschutz: Allgemeines",
+      "description": "Umweltforschung, Umweltschutz: Allgemeines: Geschichte der Umweltforschung und des Umweltschutzes, Philosophie und Theorie der Umweltforschung und des Umweltschutzes, Methoden der Umweltforschung und des Umweltschutzes, Ausbildung, Beruf, Organisationen, Umweltüberwachung, Umweltchemie, Umwelttoxikologie, Umweltpolitik, Naturschutz, Umweltfreundliche Nutzung natürlicher Ressourcen, Umweltrichtlinien, Umweltnormen, Globale Umweltprobleme, Regionale Umweltprobleme, Umweltbelastungen, Entwicklungsländer und Umwelt, Umweltforschung, Umweltschutz",
+      "train_samples": 233
+    },
+    {
+      "key": "44.00",
+      "label": "Medizin: Allgemeines",
+      "description": "Medizin: Allgemeines: Geschichte der Medizin, Philosophie und Theorie der Medizin, Methoden und Techniken der Medizin, Ausbildung, Beruf, Organisationen, Gesundheitsökonomie, Medizinsoziologie, Medizinische Psychologie, Medizinische Meteorologie, Medizintechnik, Gesundheitswesen, Persönliche Gesundheitspflege, Körperhygiene, Medizinische Grundlagenfächer, Diagnostik, Therapie, Medizinische Spezialfächer, Alternativmedizin, Medizin",
+      "train_samples": 23870
+    },
+    {
+      "key": "46.00",
+      "label": "Tiermedizin: Allgemeines",
+      "description": "Tiermedizin: Allgemeines: Geschichte der Tiermedizin, Philosophie und Theorie der Tiermedizin, Methoden und Techniken der Tiermedizin, Ausbildung, Beruf, Organisationen, Tiermedizinische Grundlagenfächer, Veterinärpharmakologie, Veterinärtoxikologie, Veterinärhygiene, Präventive Tiermedizin, Veterinärpathologie, Veterinärmedizinische Mikrobiologie, Infektionskrankheiten, parasitäre Krankheiten, Veterinärimmunologie, Fortpflanzung, Entwicklung, Geographie der Tierkrankheiten, Klinische Tiermedizin, Versuchstierkunde, Tiermedizin",
+      "train_samples": 212
+    },
+    {
+      "key": "48.00",
+      "label": "Land- und Forstwirtschaft: Allgemeines",
+      "description": "Land- und Forstwirtschaft: Allgemeines: Geschichte der Land- und Forstwirtschaft, Methoden und Techniken der Land- und Forstwirtschaft, Ausbildung, Beruf, Organisationen, Regionale Land- und Forstwirtschaft, Agrarsysteme, Land- und forstwirtschaftliche Betriebslehre, Landtechnik, Forsttechnik, Natürliche Ressourcen, Forstwirtschaft, Pflanzenproduktion, Tierproduktion, Tierhaltung, Land- und Forstwirtschaft",
+      "train_samples": 561
+    },
+    {
+      "key": "49.00",
+      "label": "Hauswirtschaft: Allgemeines",
+      "description": "Hauswirtschaft: Allgemeines: Geschichte der Hauswirtschaftswissenschaft, Ausbildung, Beruf, Organisationen, Wirtschaftslehre des Haushalts, Haushaltsgeräte, Haushaltstechnik, Lebensmittelkunde, Ernährungslehre, Wohnung, Textiles Gestalten, Gastgewerbe, Catering, Hauswirtschaft",
+      "train_samples": 206
+    },
+    {
+      "key": "50.00",
+      "label": "Technik allgemein: Allgemeines",
+      "description": "Technik allgemein: Allgemeines: Technikgeschichte, Technikphilosophie, Methoden und Techniken der Ingenieurwissenschaften, Ausbildung, Beruf, Organisationen, Patentwesen, Erfindungen, Normung, technische Regeln, Technik in Beziehung zu anderen Gebieten, Konstruktionslehre, Technische Zuverlässigkeit, Instandhaltung, Sicherheitstechnik, Automatisierungstechnik, Technische Physik, Energie, Sonstige technische Fachgebiete, Technik allgemein",
+      "train_samples": 8055
+    },
+    {
+      "key": "51.00",
+      "label": "Werkstoffkunde: Allgemeines",
+      "description": "Werkstoffkunde: Allgemeines: Geschichte der Werkstoffkunde, Ausbildung, Beruf, Organisationen, Metallphysik, Werkstoffoberflächeneigenschaften, Korrosion, Werkstoffprüfung, Werkstoffuntersuchung, Werkstoffmechanik, Werkstoffe für bestimmte Anwendungsgebiete, Werkstoffe mit besonderen Eigenschaften, Werkstoffkunde",
+      "train_samples": 510
+    },
+    {
+      "key": "52.00",
+      "label": "Maschinenbau, Energietechnik, Fertigungstechnik: Allgemeines",
+      "description": "Maschinenbau, Energietechnik, Fertigungstechnik: Allgemeines: Geschichte des Maschinenbaus, der Energie- und Fertigungstechnik, Ausbildung, Beruf, Organisationen, Maschinenbau, Energietechnik, Fertigungstechnik, Verpackungstechnik, Graphische Technik, Feinwerktechnik, Mechatronik, Maschinenbau, Energietechnik, Fertigungstechnik",
+      "train_samples": 1253
+    },
+    {
+      "key": "53.00",
+      "label": "Elektrotechnik: Allgemeines",
+      "description": "Elektrotechnik: Allgemeines: Elektrische und elektronische Steuerungs- und Regelungssysteme, Elektrische Energietechnik, Elektronik, Nachrichtentechnik, Kommunikationstechnik, Elektrotechnik, Geschichte der Elektrotechnik, Methoden und Techniken der Elektrotechnik, Ausbildung, Beruf, Organisationen, Werkstoffe der Elektrotechnik, Elektromagnetische Felder, Bauelemente der Elektrotechnik, Elektrische Netzwerke und Schaltungen, Elektrische Messtechnik und Prüftechnik",
+      "train_samples": 525
+    },
+    {
+      "key": "54.00",
+      "label": "Informatik: Allgemeines",
+      "description": "Informatik: Allgemeines: Geschichte der Informatik, Ausbildung, Beruf, Organisationen, Informatik in Beziehung zu Mensch und Gesellschaft, Theoretische Informatik, Datenverarbeitungsanlagen, Systemarchitektur, Programmierung, Datenverarbeitungsmanagement, Datenstrukturen, Datenbanken, Webentwicklung, Webanwendungen, Computermethodik, Angewandte Informatik, Informatik",
+      "train_samples": 6611
+    },
+    {
+      "key": "55.00",
+      "label": "Technik der Verkehrsmittel, Verkehrswesen: Allgemeines",
+      "description": "Technik der Verkehrsmittel, Verkehrswesen: Allgemeines: Geschichte des Verkehrswesens, Ausbildung, Beruf, Organisationen, Technik der Verkehrsmittel, Transporttechnik, Verkehrswesen, Transportwesen, Technik der Verkehrsmittel, Verkehrswesen",
+      "train_samples": 526
+    },
+    {
+      "key": "56.00",
+      "label": "Bauwesen: Allgemeines",
+      "description": "Bauwesen: Allgemeines: Geschichte des Bauingenieurwesens, Methoden im Bauingenieurwesen, Ausbildung, Beruf, Organisationen, Bauvorbereitung, Ingenieurhochbau, Ingenieurgeologie, Bodenmechanik, Erdbau, Tiefbau, Grundbau, Unterirdisches Bauen, Tunnelbau, Brückenbau, Straßenbau, Schienenbahnbau, Gleisbau, Wasserbau, Siedlungswasserwirtschaft, industrielle Wasserwirtschaft, Baubetrieb, Baustoffkunde, Gebäudeausbau, Ausbaugewerke, Gebäudeunterhaltung, Gebäudesanierung, Bauschäden, Technischer Ausbau, Bauphysik, Bautenschutz, Bauingenieurwesen, Bautechnik, Architektur, Bauwesen",
+      "train_samples": 606
+    },
+    {
+      "key": "57.00",
+      "label": "Bergbau: Allgemeines",
+      "description": "Bergbau: Allgemeines: Geschichte des Bergbaus, Ausbildung, Beruf, Organisationen, Markscheidekunde, Bergschadenskunde, Untertagebau, Bergwerk, Tagebau, Meeresbergbau, Tiefbohrtechnik, Exploration und Prospektion von Bodenschätzen, Gewinnung von Bodenschätzen, Aufbereitung von Bodenschätzen, Entsorgungsbergbau, Bergbau",
+      "train_samples": 256
+    },
+    {
+      "key": "58.00",
+      "label": "Chemische Technik: Allgemeines",
+      "description": "Chemische Technik: Allgemeines: Geschichte der Chemischen Technik, Methoden und Techniken der chemischen Technik, Ausbildung, Beruf, Organisationen, Verfahrenstechnik, Chemische Technologien, Biotechnologie, Lebensmitteltechnologie, Verschiedene Industriezweige, Umwelttechnik, Chemische Technik",
+      "train_samples": 1277
+    },
+    {
+      "key": "70.00",
+      "label": "Sozialwissenschaften allgemein: Allgemeines",
+      "description": "Sozialwissenschaften allgemein: Allgemeines: Geschichte der Sozialwissenschaften, Philosophie und Theorie der Sozialwissenschaften, Methoden, Techniken und Organisation der sozialwissenschaftlichen Forschung, Ausbildung, Beruf, Organisationen, Sozialwissenschaften allgemein",
+      "train_samples": 503
+    },
+    {
+      "key": "71.00",
+      "label": "Soziologie: Allgemeines",
+      "description": "Soziologie: Allgemeines: Geschichte der Soziologie, Theorie der Soziologie, Ausbildung, Beruf, Organisationen, Soziologische Richtungen, Soziographie, Sozialstruktur, Formen des Zusammenlebens, Soziale Gruppen, Soziale Prozesse, Kultursoziologie, Soziale Fragen, soziale Konflikte, Sozialpolitik, Soziologie",
+      "train_samples": 404
+    },
+    {
+      "key": "73.00",
+      "label": "Ethnologie: Allgemeines",
+      "description": "Ethnologie: Allgemeines: Geschichte der Ethnologie, Philosophie und Theorie der Ethnologie, Methoden und Techniken der Ethnologie, Ausbildung, Beruf, Organisationen, Ethnologische Museen, Ethnographie, Entwicklungsethnologie, Regionale Ethnologie, Umwelt und Kultur, Kulturökologie, Materielle Kultur, Wirtschaftsethnologie, Sozialethnologie, Kultureller Wandel, Immaterielle Kultur, Religionsethnologie, Ethnotheorie, Kunstethnologie, Musikethnologie, Orale Traditionen, Sprache, Kommunikation, Bildung, Spiele, Feste, Bewegungskultur, Politische Ethnologie, Ethnopsychologie, Ethnologie, Volkskunde",
+      "train_samples": 241
+    },
+    {
+      "key": "74.00",
+      "label": "Geographie, Anthropogeographie: Allgemeines",
+      "description": "Geographie, Anthropogeographie: Allgemeines: Raumordnung, Städtebau, Demographie, Geschichte der Geographie und Anthropogeographie, Theorie der Geographie und Anthropogeographie, Methoden und Techniken der Geographie und Anthropogeographie, Ausbildung, Beruf, Organisationen, Reisebeschreibungen, Geschichte des Reisens, Historische Geographie, Wirtschaftsgeographie, Sozialgeographie, Politische Geographie, Kulturlandschaft, Stadtgeographie, Siedlungsgeographie, Erde, Geographie, Anthropogeographie, Kartographie",
+      "train_samples": 660
+    },
+    {
+      "key": "76.00",
+      "label": "Sport, Freizeit, Erholung: Allgemeines",
+      "description": "Sport, Freizeit, Erholung: Allgemeines: Geschichte des Sports, der Freizeit und Erholung, Philosophie und Theorie des Sports, der Freizeit und Erholung, Ausbildung, Beruf, Organisationen, Sport, Sportwissenschaft, Spiele, Freizeitgestaltung, Hobby, Vereinsleben, Erholung, Tourismus, Sport, Freizeit, Erholung",
+      "train_samples": 485
+    },
+    {
+      "key": "77.00",
+      "label": "Psychologie: Allgemeines",
+      "description": "Psychologie: Allgemeines: Geschichte der Psychologie, Philosophie und Theorie der Psychologie, Methoden und Techniken der Psychologie, Ausbildung, Beruf, Organisationen, Experimentelle Psychologie, Psychologische Diagnostik, Strömungen und Richtungen in der Psychologie, Allgemeine Psychologie, Psychophysiologie, Vergleichende Psychologie, Differentielle Psychologie, Entwicklungspsychologie, Sozialpsychologie, Klinische Psychologie, Behandlung, Rehabilitation, Krisenbewältigung, Sexualpsychologie, Ökologische Psychologie, Parapsychologie, Angewandte Psychologie, Psychologie",
+      "train_samples": 2812
+    },
+    {
+      "key": "79.00",
+      "label": "Sozialpädagogik, Sozialarbeit: Allgemeines",
+      "description": "Sozialpädagogik, Sozialarbeit: Allgemeines: Geschichte der Sozialpädagogik und Sozialarbeit, Theorie der Sozialpädagogik und Sozialarbeit, Methoden und Techniken der Sozialpädagogik und Sozialarbeit, Ausbildung, Beruf, Organisationen, Sozialarbeit, Beratungskunde, Betriebliche Sozialarbeit, Gemeinwesenarbeit, Bildungsarbeit, Sozialpädagogik, Sozialarbeit",
+      "train_samples": 289
+    },
+    {
+      "key": "80.00",
+      "label": "Pädagogik: Allgemeines",
+      "description": "Pädagogik: Allgemeines: Geschichte der Pädagogik und Erziehung, Philosophie und Theorie der Pädagogik, Methoden und Techniken der Pädagogik, Ausbildung, Beruf, Organisationen, Hauptrichtungen in der Pädagogik, Teilgebiete der Pädagogik, Erziehungsinhalte, Schreibunterricht, Leseunterricht, Erziehungspraxis, Pädagogisches Umfeld, Pädagogik",
+      "train_samples": 295
+    },
+    {
+      "key": "81.00",
+      "label": "Bildungswesen: Allgemeines",
+      "description": "Bildungswesen: Allgemeines: Geschichte des Bildungswesens, Philosophie und Theorie des Bildungswesens, Bildungsforschung, Bildungspolitik, Bildungssoziologie, Lehrpersonal, Erziehungspersonal, Schulwesen, Hochschulwesen, Ausbildungswesen, Pädagogische Psychologie, Unterrichtspsychologie, Schulpsychologie, Unterrichtsprozess, Lehrmittel, Lernmittel, Bildungssysteme, Bildungsinstitutionen, Bildungswesen",
+      "train_samples": 536
+    },
+    {
+      "key": "83.00",
+      "label": "Volkswirtschaft: Allgemeines",
+      "description": "Volkswirtschaft: Allgemeines: Geschichte der Volkswirtschaft, Philosophie und Theorie der Volkswirtschaft, Methoden und Techniken der Volkswirtschaft, Ausbildung, Beruf, Organisationen, Wirtschaftssoziologie, Wirtschaftspsychologie, Wirtschaftstheorie, Wirtschaftssysteme, Wirtschaftsentwicklung, Wirtschaftsstruktur, Außenwirtschaft, Geld, Inflation, Kapitalmarkt, Finanzwissenschaft, Wirtschaftssektoren, Volkswirtschaft",
+      "train_samples": 436
+    },
+    {
+      "key": "85.00",
+      "label": "Betriebswirtschaft: Allgemeines",
+      "description": "Betriebswirtschaft: Allgemeines: Geschichte der Betriebswirtschaft, Philosophie und Theorie der Betriebswirtschaft, Methoden und Techniken der Betriebswirtschaft, Ausbildung, Beruf, Organisationen, Betriebssoziologie, Betriebspsychologie, Unternehmensführung, Unternehmensorganisation, Unternehmensplanung, Unternehmenskontrolle, Forschung und Entwicklung, Betriebliche Information und Kommunikation, Betriebliches Rechnungswesen, Betriebswirtschaftliche Steuerlehre, Betriebliches Prüfungswesen, Investition, Finanzierung, Beschaffung, Materialwirtschaft, Fertigung, Qualitätsmanagement, Marketing, Personalwirtschaft, Arbeitsökonomik, Betriebswirtschaft",
+      "train_samples": 707
+    },
+    {
+      "key": "86.00",
+      "label": "Recht: Allgemeines",
+      "description": "Recht: Allgemeines: Geschichte der Rechtswissenschaft, Rechtsphilosophie, Rechtstheorie, Rechtsmethodik, Allgemeine Rechtslehre, Ausbildung, Beruf, Organisationen, Rechtssoziologie, Rechtspsychologie, Rechtsvergleichung, Rechtsvereinheitlichung, Rechtsquellenlehre, Rechtspflege, Rechtsprechungslehre, Rechtsgeschichte, Recht einzelner Länder, Gebiete und Völker, Römisches Recht, Common Law, Gerichtsverfassung, Rechtshilfe, Allgemeines Prozessrecht, Zivilprozess, Zwangsvollstreckung, Freiwillige Gerichtsbarkeit, Schiedsgerichtsbarkeit, Privatrecht, Strafrecht, Öffentliches Recht, Völkerrecht, Kirchenrecht, Recht",
+      "train_samples": 658
+    },
+    {
+      "key": "88.00",
+      "label": "Verwaltungslehre, Verwaltungswissenschaft: Allgemeines",
+      "description": "Verwaltungslehre, Verwaltungswissenschaft: Allgemeines: Geschichte der Verwaltungslehre, Philosophie und Theorie der Verwaltungslehre, Methoden und Techniken der Verwaltungslehre, Ausbildung, Beruf, Organisationen, Öffentliche Verwaltung, Organisation staatlicher Einrichtungen, Management staatlicher Einrichtungen, Öffentlicher Dienst, Politische Maßnahmen, Vergleichende Verwaltungslehre, Verwaltungslehre, Verwaltungswissenschaft",
+      "train_samples": 242
+    },
+    {
+      "key": "89.00",
+      "label": "Politologie: Allgemeines",
+      "description": "Politologie: Allgemeines: Geschichte der Politologie, Theorie und Methoden der Politologie, Ausbildung, Beruf, Organisationen, Politische Theorie, Politische Richtungen, Politische Systeme, Innere Beziehungen des Staates, Politische Prozesse, Politische Organisationen, Internationale Beziehungen, Politologie",
+      "train_samples": 657
+    }
+  ],
+  "thresholds": {
+    "01.00": 0.52,
+    "02.00": 0.43,
+    "05.00": 0.54,
+    "06.00": 0.88,
+    "08.00": 0.54,
+    "10.00": 0.5,
+    "11.00": 0.74,
+    "15.00": 0.97,
+    "17.00": 0.67,
+    "18.00": 0.56,
+    "20.00": 0.46,
+    "21.00": 0.7,
+    "24.00": 0.42,
+    "30.00": 0.69,
+    "31.00": 0.41,
+    "33.00": 0.51,
+    "35.00": 0.68,
+    "38.00": 0.39,
+    "39.00": 0.48,
+    "42.00": 0.55,
+    "43.00": 0.5,
+    "44.00": 0.43,
+    "46.00": 0.1,
+    "48.00": 0.56,
+    "49.00": 0.5,
+    "50.00": 0.59,
+    "51.00": 0.45,
+    "52.00": 0.27,
+    "53.00": 0.48,
+    "54.00": 0.92,
+    "55.00": 0.32,
+    "56.00": 0.62,
+    "57.00": 0.53,
+    "58.00": 0.44,
+    "70.00": 0.73,
+    "71.00": 0.6,
+    "73.00": 0.1,
+    "74.00": 0.86,
+    "76.00": 0.88,
+    "77.00": 0.57,
+    "79.00": 0.73,
+    "80.00": 0.46,
+    "81.00": 0.47,
+    "83.00": 0.46,
+    "85.00": 0.55,
+    "86.00": 0.4,
+    "88.00": 0.39,
+    "89.00": 0.73
+  },
+  "test_metrics": {
+    "f1_micro_at_0.5": 0.7648437154604536,
+    "f1_macro_at_0.5": 0.5318849949745581,
+    "f1_micro_tuned": 0.7634704846212909,
+    "f1_macro_tuned": 0.5288989270546921,
+    "hamming_loss": 0.010684963927790291,
+    "exact_match": 0.6919988247967878,
+    "precision_at_1_primary": 0.7710312408187249,
+    "precision_at_2_primary": 0.8790520027421408,
+    "per_source": {
+      "datacite": {
+        "n_rows": 7832,
+        "f1_micro_tuned": 0.7426008968609865,
+        "f1_macro_tuned": 0.3992190876499599,
+        "precision_at_1_primary": 0.7439989785495403
+      },
+      "registry": {
+        "n_rows": 129,
+        "f1_micro_tuned": 0.4709141274238227,
+        "f1_macro_tuned": 0.12187975996025531,
+        "precision_at_1_primary": 0.6356589147286822
+      },
+      "weber": {
+        "n_rows": 2250,
+        "f1_micro_tuned": 0.8534124629080119,
+        "f1_macro_tuned": 0.2631748419356991,
+        "precision_at_1_primary": 0.8728888888888889
+      }
+    }
+  },
+  "classification_report": {
+    "01.00 Allgemeines": {
+      "precision": 0.9753521126760564,
+      "recall": 0.8219584569732937,
+      "f1-score": 0.8921095008051529,
+      "support": 674.0
+    },
+    "02.00 Wissenschaft und Kultur allgemein: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "05.00 Kommunikationswissenschaft: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "06.00 Information und Dokumentation: Allgemeines": {
+      "precision": 0.9215686274509803,
+      "recall": 0.5949367088607594,
+      "f1-score": 0.7230769230769231,
+      "support": 79.0
+    },
+    "08.00 Philosophie: Allgemeines": {
+      "precision": 0.3125,
+      "recall": 0.625,
+      "f1-score": 0.4166666666666667,
+      "support": 8.0
+    },
+    "10.00 Geisteswissenschaften allgemein: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "11.00 Theologie, Religionswissenschaft: Allgemeines": {
+      "precision": 0.631578947368421,
+      "recall": 0.5454545454545454,
+      "f1-score": 0.5853658536585366,
+      "support": 22.0
+    },
+    "15.00 Geschichte: Allgemeines": {
+      "precision": 0.979253112033195,
+      "recall": 0.9254901960784314,
+      "f1-score": 0.9516129032258065,
+      "support": 255.0
+    },
+    "17.00 Sprach- und Literaturwissenschaft: Allgemeines": {
+      "precision": 0.7560975609756098,
+      "recall": 0.6940298507462687,
+      "f1-score": 0.7237354085603113,
+      "support": 134.0
+    },
+    "18.00 Einzelne Sprachen und Literaturen allgemein": {
+      "precision": 0.6086956521739131,
+      "recall": 0.6268656716417911,
+      "f1-score": 0.6176470588235294,
+      "support": 67.0
+    },
+    "20.00 Kunstwissenschaften: Allgemeines": {
+      "precision": 0.5737704918032787,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.6363636363636364,
+      "support": 49.0
+    },
+    "21.00 Malerei: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 7.0
+    },
+    "24.00 Theater, Film, Musik: Allgemeines": {
+      "precision": 0.7027027027027027,
+      "recall": 0.896551724137931,
+      "f1-score": 0.7878787878787878,
+      "support": 29.0
+    },
+    "30.00 Naturwissenschaften allgemein: Allgemeines": {
+      "precision": 0.3582089552238806,
+      "recall": 0.3488372093023256,
+      "f1-score": 0.35346097201767307,
+      "support": 344.0
+    },
+    "31.00 Mathematik: Allgemeines": {
+      "precision": 0.7272727272727273,
+      "recall": 0.7246376811594203,
+      "f1-score": 0.7259528130671506,
+      "support": 276.0
+    },
+    "33.00 Physik: Allgemeines": {
+      "precision": 0.8168870803662258,
+      "recall": 0.8177189409368636,
+      "f1-score": 0.8173027989821883,
+      "support": 982.0
+    },
+    "35.00 Chemie: Allgemeines": {
+      "precision": 0.6486013986013986,
+      "recall": 0.6895910780669146,
+      "f1-score": 0.6684684684684684,
+      "support": 538.0
+    },
+    "38.00 Geowissenschaften: Allgemeines": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8756345177664975,
+      "f1-score": 0.8539603960396039,
+      "support": 394.0
+    },
+    "39.00 Astronomie: Allgemeines": {
+      "precision": 0.782051282051282,
+      "recall": 0.8243243243243243,
+      "f1-score": 0.8026315789473685,
+      "support": 74.0
+    },
+    "42.00 Biologie: Allgemeines": {
+      "precision": 0.657035175879397,
+      "recall": 0.6705128205128205,
+      "f1-score": 0.6637055837563451,
+      "support": 780.0
+    },
+    "43.00 Umweltforschung, Umweltschutz: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "44.00 Medizin: Allgemeines": {
+      "precision": 0.9389784024682893,
+      "recall": 0.9228436657681941,
+      "f1-score": 0.930841121495327,
+      "support": 2968.0
+    },
+    "46.00 Tiermedizin: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "48.00 Land- und Forstwirtschaft: Allgemeines": {
+      "precision": 0.8958333333333334,
+      "recall": 0.671875,
+      "f1-score": 0.7678571428571429,
+      "support": 64.0
+    },
+    "49.00 Hauswirtschaft: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "50.00 Technik allgemein: Allgemeines": {
+      "precision": 0.6335944299390774,
+      "recall": 0.728,
+      "f1-score": 0.6775244299674267,
+      "support": 1000.0
+    },
+    "51.00 Werkstoffkunde: Allgemeines": {
+      "precision": 0.675,
+      "recall": 0.7105263157894737,
+      "f1-score": 0.6923076923076923,
+      "support": 38.0
+    },
+    "52.00 Maschinenbau, Energietechnik, Fertigungstechnik: Allgemeines": {
+      "precision": 0.3261802575107296,
+      "recall": 0.5100671140939598,
+      "f1-score": 0.39790575916230364,
+      "support": 149.0
+    },
+    "53.00 Elektrotechnik: Allgemeines": {
+      "precision": 0.6,
+      "recall": 0.6923076923076923,
+      "f1-score": 0.6428571428571429,
+      "support": 39.0
+    },
+    "54.00 Informatik: Allgemeines": {
+      "precision": 0.8477157360406091,
+      "recall": 0.8146341463414634,
+      "f1-score": 0.8308457711442786,
+      "support": 820.0
+    },
+    "55.00 Technik der Verkehrsmittel, Verkehrswesen: Allgemeines": {
+      "precision": 0.8059701492537313,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8307692307692308,
+      "support": 63.0
+    },
+    "56.00 Bauwesen: Allgemeines": {
+      "precision": 0.8918918918918919,
+      "recall": 0.4782608695652174,
+      "f1-score": 0.6226415094339622,
+      "support": 69.0
+    },
+    "57.00 Bergbau: Allgemeines": {
+      "precision": 1.0,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.7272727272727273,
+      "support": 7.0
+    },
+    "58.00 Chemische Technik: Allgemeines": {
+      "precision": 0.5354330708661418,
+      "recall": 0.4594594594594595,
+      "f1-score": 0.49454545454545457,
+      "support": 148.0
+    },
+    "70.00 Sozialwissenschaften allgemein: Allgemeines": {
+      "precision": 0.3728813559322034,
+      "recall": 0.36065573770491804,
+      "f1-score": 0.36666666666666664,
+      "support": 61.0
+    },
+    "71.00 Soziologie: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 8.0
+    },
+    "73.00 Ethnologie: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "74.00 Geographie, Anthropogeographie: Allgemeines": {
+      "precision": 0.9180327868852459,
+      "recall": 0.8115942028985508,
+      "f1-score": 0.8615384615384616,
+      "support": 69.0
+    },
+    "76.00 Sport, Freizeit, Erholung: Allgemeines": {
+      "precision": 0.47368421052631576,
+      "recall": 0.5454545454545454,
+      "f1-score": 0.5070422535211268,
+      "support": 33.0
+    },
+    "77.00 Psychologie: Allgemeines": {
+      "precision": 0.8653846153846154,
+      "recall": 0.7871720116618076,
+      "f1-score": 0.8244274809160306,
+      "support": 343.0
+    },
+    "79.00 Sozialpädagogik, Sozialarbeit: Allgemeines": {
+      "precision": 1.0,
+      "recall": 0.2727272727272727,
+      "f1-score": 0.42857142857142855,
+      "support": 11.0
+    },
+    "80.00 Pädagogik: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "81.00 Bildungswesen: Allgemeines": {
+      "precision": 0.8387096774193549,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.8813559322033898,
+      "support": 28.0
+    },
+    "83.00 Volkswirtschaft: Allgemeines": {
+      "precision": 0.5294117647058824,
+      "recall": 0.47368421052631576,
+      "f1-score": 0.5,
+      "support": 19.0
+    },
+    "85.00 Betriebswirtschaft: Allgemeines": {
+      "precision": 0.7258064516129032,
+      "recall": 0.5844155844155844,
+      "f1-score": 0.6474820143884892,
+      "support": 77.0
+    },
+    "86.00 Recht: Allgemeines": {
+      "precision": 0.75,
+      "recall": 0.8,
+      "f1-score": 0.7741935483870968,
+      "support": 45.0
+    },
+    "88.00 Verwaltungslehre, Verwaltungswissenschaft: Allgemeines": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "89.00 Politologie: Allgemeines": {
+      "precision": 0.9310344827586207,
+      "recall": 0.6428571428571429,
+      "f1-score": 0.7605633802816901,
+      "support": 42.0
+    },
+    "micro avg": {
+      "precision": 0.7469070342877342,
+      "recall": 0.7807852193995382,
+      "f1-score": 0.7634704846212909,
+      "support": 10825.0
+    },
+    "macro avg": {
+      "precision": 0.5591760786758614,
+      "recall": 0.5212397347700491,
+      "f1-score": 0.5288989270546921,
+      "support": 10825.0
+    },
+    "weighted avg": {
+      "precision": 0.794609576820265,
+      "recall": 0.7807852193995382,
+      "f1-score": 0.785145539561197,
+      "support": 10825.0
+    },
+    "samples avg": {
+      "precision": 0.766145986354585,
+      "recall": 0.8013335292005354,
+      "f1-score": 0.7724414846733915,
+      "support": 10825.0
+    }
+  }
+}

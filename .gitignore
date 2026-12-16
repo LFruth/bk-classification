@@ -1,6 +1,5 @@
 .venv
 __pycache__
 *.pyc
-results
 classifier/models/**
 classifier/models/**
