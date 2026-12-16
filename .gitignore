@@ -1,11 +1,6 @@
 .venv
 __pycache__
 *.pyc
-data/trainingset.csv
-data/*.gz
 results
-classifier/models/default**
-classifier/models/b200**
-classifier/models/k10pre**
-data-pipeline/data/**/*.csv
-data-pipeline/data/**/*.jsonl
+classifier/models/**
+classifier/models/**
