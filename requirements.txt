@@ -15,6 +15,7 @@ protobuf==7.36.2
 python-dateutil==4.0.0
 requests==2.34.2
 scikit-learn==1.10.0
+scikit-multilearn==0.2.0
 scipy==1.18.1
 sentencepiece==0.2.3
 threadpoolctl==3.8.0

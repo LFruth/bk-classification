@@ -19,9 +19,7 @@ split and are not reproduced by this script.
 """
 
 import csv
-import hashlib
 import os
-import re
 from collections import defaultdict
 
 import numpy as np
