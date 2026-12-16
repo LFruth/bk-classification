@@ -1,26 +1,22 @@
-# Minimal inference demo for the BK multi-label classifier: loads a trained model
-# (or the newest checkpoint-* while training is still running) and prints the
-# predicted BK base classes with probabilities for a few hardcoded examples.
-# Run:  python scripts/predict_bk.py [--model-dir models/bk-xlm-roberta] [--top-k 5]
+# Minimal standalone inference for the BK multi-label classifier on the Hugging Face Hub:
+# loads the model with its tuned per-class thresholds and prints the predicted BK base
+# classes with probabilities for a few hardcoded examples.
+# Run:  python classifier/scripts/inference.py [--model lfruth/bk-xlm-roberta-classifier] [--top-k 5]
 
 import argparse
 import json
 import logging
-import sys
 from pathlib import Path
 
 import torch
+from huggingface_hub import hf_hub_download
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
-from classifier.scripts.bk_parser import Basisklassifikation
-from classifier.scripts.text_input import build_text_parts
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("predict_bk")
 
-REPO_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_MODEL_DIR = REPO_DIR / "models" / "19_bk-xlm-roberta"
-MAX_LENGTH = 256  # keep in sync with training --max-length
+DEFAULT_MODEL = "lfruth/bk-xlm-roberta-classifier"
+MAX_LENGTH = 512  # keep in sync with training --max-length
 
 # Example registry entries: (title, description)
 EXAMPLES = [
@@ -48,7 +44,7 @@ EXAMPLES = [
         "Bantu Online Dictionary) was started in 1994 by Larry Hyman and John Lowe to produce a lexicographic "
         "database to support and enhance the theoretical, descriptive, and historical linguistic study of the "
         "languages in the Bantu family. This dataset for Ndebele was converted from CSV to TEI Lex-0 by the "
-        "Saxon Academy of Sciences and Humanities in Leipzig. 	Zweisprachiges Wörterbuch",
+        "Saxon Academy of Sciences and Humanities in Leipzig. \tZweisprachiges Wörterbuch",
     ),
     (
         "Dickinson Electronic Archives",
@@ -63,50 +59,43 @@ EXAMPLES = [
 ]
 
 
-# Resolves the model directory; falls back to the newest checkpoint-* during training.
-def resolve_model_dir(path: Path) -> Path:
-    if (path / "config.json").exists():
-        return path
-    checkpoints = sorted(path.glob("checkpoint-*"), key=lambda d: int(d.name.split("-")[-1]))
-    if not checkpoints:
-        sys.exit(f"No config.json and no checkpoint-* under {path}")
-    logger.info("Final model not saved yet - using latest checkpoint: %s", checkpoints[-1].name)
-    return checkpoints[-1]
-
-
-# Builds the model input text; must match build_text in the training script.
+# Builds the model input text 'title | description'
 def build_text(title: str, description: str) -> str:
-    return build_text_parts(title, description)
+    parts = [str(title or "").strip(), str(description or "").strip()]
+    return " | ".join(p for p in parts if p)
+
+
+# Loads the tuned per-class thresholds from the model's thresholds.json; {} falls back to 0.5.
+def load_thresholds(model_id: str) -> dict[str, float]:
+    local_file = Path(model_id) / "thresholds.json"
+    try:
+        path = local_file if local_file.exists() else Path(hf_hub_download(model_id, "thresholds.json"))
+    except Exception:
+        logger.info("No thresholds.json for %s - using 0.5 for all classes", model_id)
+        return {}
+    with open(path, encoding="utf-8") as f:
+        thresholds = json.load(f)
+    logger.info("Loaded per-class thresholds from %s", path)
+    return thresholds
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Predict BK base classes for a few example texts")
-    ap.add_argument("--model-dir", type=Path, default=DEFAULT_MODEL_DIR, help="Model or checkpoint directory")
+    ap.add_argument("--model", default=DEFAULT_MODEL, help="Hugging Face model id or local model directory")
     ap.add_argument("--top-k", type=int, default=5, help="How many ranked predictions to print")
     args = ap.parse_args()
 
-    model_dir = resolve_model_dir(args.model_dir)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    logger.info("Loading model from %s on %s", model_dir, device)
-    tokenizer = AutoTokenizer.from_pretrained(str(model_dir))
-    model = AutoModelForSequenceClassification.from_pretrained(str(model_dir)).to(device).eval()
+    logger.info("Loading model %s on %s", args.model, device)
+    tokenizer = AutoTokenizer.from_pretrained(args.model)
+    model = AutoModelForSequenceClassification.from_pretrained(args.model).to(device).eval()
 
     # Class set always comes from the trained model so it matches training exactly
     id2label = {int(k): v for k, v in model.config.id2label.items()}
+    thresholds = {label: 0.5 for label in id2label.values()}
+    thresholds.update(load_thresholds(args.model))
 
-    # Per-class thresholds from training; fall back to 0.5 (checkpoints have none)
-    thresholds = {key: 0.5 for key in id2label.values()}
-    thresholds_file = model_dir / "thresholds.json"
-    if thresholds_file.exists():
-        with open(thresholds_file, encoding="utf-8") as f:
-            thresholds.update(json.load(f))
-        logger.info("Loaded per-class thresholds from %s", thresholds_file)
-    else:
-        logger.info("No thresholds.json found - using 0.5 for all classes")
-
-    bk = Basisklassifikation()
     texts = [build_text(t, d) for t, d in EXAMPLES]
-
     with torch.no_grad():
         encoded = tokenizer(texts, padding=True, truncation=True, max_length=MAX_LENGTH, return_tensors="pt")
         probs = torch.sigmoid(model(**{k: v.to(device) for k, v in encoded.items()}).logits).cpu().numpy()
@@ -117,7 +106,7 @@ def main() -> None:
         print(f"\nTitle: {title}")
         print(f"  Predicted: {', '.join(predicted) if predicted else '(none above threshold)'}")
         for key, p in ranked[: args.top_k]:
-            print(f"    {key:<8} p={p:.3f}  {bk.get_label(key)}")
+            print(f"    {key:<8} p={p:.3f}")
 
 
 if __name__ == "__main__":
