@@ -7,4 +7,5 @@ results
 classifier/models/default**
 classifier/models/b200**
 classifier/models/k10pre**
-data-pipeline/data/
+data-pipeline/data/**/*.csv
+data-pipeline/data/**/*.jsonl
