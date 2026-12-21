@@ -72,6 +72,59 @@ docker compose run --rm eval-decision-model python decision-model/eval_decision_
 | `--threshold` | classifier default | Kev noul verification threshold |
 | `--out` / `--out-json` | - | Report / results JSON path (single eval file only) |
 
+## Threshold tuning with a running Kev server
+
+`kev_threshold_tuner.py` provides `KEVThresholdTuner`. It assumes that Kev is
+already running and reachable; it does not build or start Docker containers. On
+the first run it sends each validation row once, caches full-precision choice and
+noul scores, and then tunes the noul threshold offline at the fixed `topk=10`.
+Later runs with the same cache and manifest do not contact the server.
+
+From the repository root on the server:
+
+```bash
+python kev-classifier/kev_threshold_tuner.py \
+  data-pipeline/data/splits/default/val.csv \
+  results/decision-model/cache/kev9b_val_tds.jsonl \
+  --model kev-latest --model-label kev9b \
+  --kev-url http://127.0.0.1:8008 \
+  --text-columns titles,descriptions,subjects \
+  --json results/decision-model/tuning/kev9b_tds_thresholds.json
+```
+
+Use `--model-label kev27b` with a server loaded with Kev-27B. `--model` is the
+name sent in requests and defaults to `kev-latest`, matching the existing eval
+script; set it explicitly if your server expects a different request name. The
+label is local metadata and prevents caches from different checkpoints being
+mixed. The server must actually have the corresponding weights loaded.
+
+For title-only tuning, use a separate cache/output name and:
+
+```bash
+--text-columns titles
+```
+
+The default threshold grid is `0,0.01,0.05,0.1,0.2,0.5`; override it with
+`--thresholds`. Selection maximizes macro-F1 over the 48 base classes, then
+micro-F1 and the lower threshold. The JSON contains every trial and the best
+threshold. `always_best=True` is preserved by default; `--no-always-best`
+disables the top-choice fallback. Use `--force` only when intentionally
+regenerating an existing cache. Pass the resulting `best.threshold` to the
+existing evaluator with `--threshold` for subsequent test or registry runs.
+
+The cache's `.manifest.json` sidecar records the model, label, input columns,
+top-k, fallback protocol, and source row count. Keep the JSONL and manifest
+together. If Kev is only attached to the Compose network, run the client in that
+same network or publish port 8008; the current Compose file does not expose it
+on the host, so `127.0.0.1:8008` is not reachable by default.
+
+For the server image alone, avoid building unrelated services with:
+
+```bash
+docker compose build kev
+docker compose up -d kev
+```
+
 ## Kev notes
 
 * The `kev` image builds `jaredpalmer/kev` at the `kev-1.0` tag (Python 3.13 + uv); Kev
