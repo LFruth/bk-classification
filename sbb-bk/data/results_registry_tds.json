@@ -1,6 +1,6 @@
 {
-  "csv_file": "data/registry_eval.csv",
-  "pred_file": "data/preds_registry_tds.jsonl",
+  "csv_file": "data-pipeline\\data\\tplus\\registry_eval.csv",
+  "pred_file": "sbb-bk\\data\\preds_registry_tds.jsonl",
   "documents": 388,
   "no_gold": 0,
   "empty_prediction": 0,
@@ -67,7 +67,27 @@
       "jaccard_macro": 0.05009896930229494,
       "hamming_loss": 0.09272981099656358,
       "exact_match": 0.0
+    },
+    "tuned": {
+      "f1_micro": 0.5435244161358811,
+      "f1_macro": 0.1470431590234374,
+      "f1_macro_present": 0.3529035816562498,
+      "precision_micro": 0.5069306930693069,
+      "precision_macro": 0.14852283265827318,
+      "recall_micro": 0.585812356979405,
+      "recall_macro": 0.18530118502479356,
+      "jaccard_samples": 0.49591924398625425,
+      "jaccard_macro": 0.1123184913483421,
+      "hamming_loss": 0.023088487972508592,
+      "exact_match": 0.3582474226804124
     }
   },
-  "pred_k": "1,2,3,5"
+  "pred_k": "1,2,3,5",
+  "tuned": {
+    "limit": 3,
+    "threshold": 0.2,
+    "empty_predictions": 35,
+    "validation_csv": "data-pipeline\\data\\splits\\default\\val.csv",
+    "selection_metric": "f1_macro"
+  }
 }

@@ -55,7 +55,7 @@ def build_rows(results_dir, registry=False):
                 }
             )
 
-    # SBB-BK variants: ranking metrics plus top-1 set metrics
+    # SBB-BK variants: ranking metrics plus tuned set metrics when available
     sbb_kind = "registry" if registry else "test"
     for variant in ("t", "tds"):
         path = results_dir / "sbb-bk" / f"sbb-bk_results_{sbb_kind}_{variant}.json"
@@ -63,13 +63,15 @@ def build_rows(results_dir, registry=False):
         if payload is None:
             continue
         n = n or payload.get("documents")
+        set_metrics = payload["set_metrics"]
+        operating_metrics = set_metrics.get("tuned", set_metrics["top_1"])
         rows.append(
             {
                 "label": "SBB-BK-" + variant.upper(),
                 "r5": payload["ranking"]["recall_at_5"],
                 "mrr": payload["ranking"]["mrr"],
-                "micro": payload["set_metrics"]["top_1"]["f1_micro"],
-                "macro": payload["set_metrics"]["top_1"]["f1_macro_present"],
+                "micro": operating_metrics["f1_micro"],
+                "macro": operating_metrics["f1_macro_present"],
             }
         )
 

@@ -80,6 +80,9 @@ results bit-for-bit (registry_eval title-only: P@1 0.2900, MRR 0.4267, F1 micro
 | `prepare_eval_tsv.py` | CSV to Annif-TSV converter (`--text-columns` selects the input columns) |
 | `predict_annif.py` | Batch-predicts ranked Hauptklassen for a dataset CSV (runs inside the container) |
 | `eval_annif_shared.py` | Evaluates predictions with the shared metric definitions from `../scripts/bk_metrics.py` |
+| `tune_annif.py` | Grid-searches inference limit/threshold on a labelled validation CSV |
+| `regenerate_tuned_results.py` | Applies a tuned cutoff to evaluation predictions and writes compatible result JSON |
+| `test_tune_annif.py` | Synthetic checks for cutoff, metric, and repeated-ID handling |
 | `data/*_title-only.tsv`, `data/*_title-descr-subjects.tsv` | Generated Annif input files (title-only / full-text variants) |
 | `data/annif_preds_*.jsonl` | Ranked predictions per document (created by `predict_annif.py`) |
 | `data/eval_annif_*.json` | Full metric results (created by `eval_annif_shared.py --json`) |
@@ -194,6 +197,89 @@ docker run --rm -v "${ANNIF_DIR}:/annif-projects" `
 Gold keys are the Hauptklasse numbers from `bk_column` (`50.00` -> `50`); prediction
 keys come from the model vocabulary, so both live in the same 48-class space.
 
+## Validation parameter tuning
+
+`tune_annif.py` selects the Annif inference `limit` and score `threshold` on a
+labelled validation CSV without retraining the model. It uses the shared metrics
+from `../scripts/bk_metrics.py` and selects the highest **macro-F1 over the full
+model vocabulary** (`f1_macro`). Micro-F1, then lower limit and lower threshold,
+break ties. `f1_macro_present` is also reported for datasets that do not contain
+all classes.
+
+Generate one full ranked prediction file first. Use the maximum limit and a zero
+threshold here; the tuner applies every candidate cutoff to this file afterward.
+For example, from the repository root with a Python environment containing
+`annif[omikuji]==1.1.0` and its compatible NumPy/scikit-learn versions:
+
+```powershell
+$ANNIF_PYTHON = "C:\path\to\.venv-annif\Scripts\python.exe"
+
+& $ANNIF_PYTHON sbb-bk/predict_annif.py `
+  data-pipeline/data/splits/default/val.csv `
+  sbb-bk/data/preds_val_tds.jsonl `
+  --text-columns titles,descriptions,subjects `
+  --projects-config sbb-bk/projects.cfg `
+  --datadir sbb-bk/data `
+  --limit 48 --threshold 0
+
+& $ANNIF_PYTHON sbb-bk/tune_annif.py `
+  sbb-bk/data/preds_val_tds.jsonl `
+  data-pipeline/data/splits/default/val.csv `
+  --vocab sbb-bk/data/projects/bk-main/bk_hauptklassen.tsv `
+  --json sbb-bk/data/tuning_val_tds.json
+```
+
+The default grid is `limit = 1,2,3,5,10,48` and
+`threshold = 0,0.01,0.05,0.1,0.2,0.5`; override these with `--limits` and
+`--thresholds`. For each pair, predictions with `score >= threshold` are retained
+and then truncated to the top `limit` ranks. The output JSON contains all trials,
+full-list ranking metrics, and the selected configuration under `best`.
+
+The validation CSV is optional as a positional argument and defaults to
+`data-pipeline/data/splits/default/val.csv`. Use a different prediction file and
+CSV to tune another input variant, such as title-only. Do not use `test.csv` for
+this selection step. Repeated document IDs are matched to repeated JSONL records
+in occurrence order, which is the order emitted by `predict_annif.py`.
+
+For both input variants and the default grid, the 2026-12-21 runs on all 10,239
+validation rows selected:
+
+| Input | Limit | Threshold | Macro-F1 | Micro-F1 | Macro-F1 (present classes) | Empty predictions |
+|---|---:|---:|---:|---:|---:|---:|
+| Title only | 5 | 0.2 | 0.298017 | 0.519300 | 0.317885 | 1,524 |
+| Title + descriptions + subjects | 3 | 0.2 | 0.332770 | 0.560447 | 0.354954 | 733 |
+
+The complete 36-trial results are saved in `data/tuning_val_t.json` and
+`data/tuning_val_tds.json`; the corresponding ranked predictions are in
+`data/preds_val_t.jsonl` and `data/preds_val_tds.jsonl`.
+
+### Regenerating evaluation results
+
+`regenerate_tuned_results.py` reads the best pair from a tuning JSON and applies
+it to an existing full-ranked prediction file. It preserves the full-list ranking
+metrics and top-k blocks, and adds the selected operating point as
+`set_metrics.tuned` plus its parameters under `tuned`. For example:
+
+```powershell
+& $ANNIF_PYTHON sbb-bk/regenerate_tuned_results.py `
+  sbb-bk/data/tuning_val_t.json `
+  sbb-bk/data/preds_test_t.jsonl `
+  data-pipeline/data/splits/default/test.csv `
+  sbb-bk/data/results_test_t.json `
+  --copy-to results/sbb-bk/sbb-bk_results_test_t.json
+```
+
+Use `tuning_val_tds.json` and `preds_test_tds.jsonl` for full text, and the
+`preds_registry_*.jsonl` files with `data-pipeline/data/tplus/registry_eval.csv`
+for the registry evaluation. `scripts/make_results_table.py` prefers the tuned
+block when present and falls back to top-1 for older result files.
+
+Run the synthetic checks with:
+
+```powershell
+python sbb-bk/test_tune_annif.py
+```
+
 ## Try the model on a single title
 
 ```powershell
@@ -201,6 +287,10 @@ docker run --rm -v "${ANNIF_DIR}:/annif-projects" `
   -v "${ANNIF_DIR}\bk-hauptklassen-omikuji:/annif-projects/data/projects/bk-main" `
   $IMG annif suggest bk-main "Maschinelle Übersetzung und die Zukunft der Sprachtechnologie"
 ```
+
+The tables below retain the original top-k evaluation results for comparison.
+The regenerated JSON files additionally contain the tuned operating points used
+by `scripts/make_results_table.py`.
 
 ## Results (Annif 1.1.0)
 
