@@ -51,7 +51,7 @@ def build_rows(results_dir, registry=False):
                     "r5": strategy["metrics"].get("recall_at_5"),
                     "mrr": strategy["metrics"].get("mrr"),
                     "micro": strategy["metrics"].get("f1_micro"),
-                    "macro": strategy["metrics"].get("f1_macro_present"),
+                    "macro": strategy["metrics"].get("f1_macro"),
                 }
             )
 
@@ -71,46 +71,45 @@ def build_rows(results_dir, registry=False):
                 "r5": payload["ranking"]["recall_at_5"],
                 "mrr": payload["ranking"]["mrr"],
                 "micro": operating_metrics["f1_micro"],
-                "macro": operating_metrics["f1_macro_present"],
+                "macro": operating_metrics["f1_macro"],
             }
         )
 
 
-    # Kev-9b results: decision-model evaluation
-    kev_file = results_dir / "decision-model" / (
-        "kev9b_registry_eval_rank_verify_results.json"
-        if registry
-        else "kev9b_test_rank_verify_results.json"
-    )
-    kev_payload = load_json(kev_file)
-    if kev_payload:
-        n = n or kev_payload.get("n_rows")
-        rows.append(
-            {
-                "label": "Kev-9b",
-                "r5": kev_payload["metrics"].get("recall_at_5"),
-                "mrr": kev_payload["metrics"].get("mrr"),
-                "micro": kev_payload["metrics"].get("f1_micro"),
-                "macro": kev_payload["metrics"].get("f1_macro_present"),
-            }
-        )
-    kev_file = results_dir / "decision-model" / (
-        "kev27b_registry_eval_rank_verify_results.json"
-        if registry
-        else "kev27b_test_rank_verify_results.json"
-    )
-    kev_payload = load_json(kev_file)
-    if kev_payload:
-        n = n or kev_payload.get("n_rows")
-        rows.append(
-            {
-                "label": "Kev-27b",
-                "r5": kev_payload["metrics"].get("recall_at_5"),
-                "mrr": kev_payload["metrics"].get("mrr"),
-                "micro": kev_payload["metrics"].get("f1_micro"),
-                "macro": kev_payload["metrics"].get("f1_macro_present"),
-            }
-        )
+    # Kev variants: prefer tuned metrics and support explicit variant filenames
+    kev_kind = "registry_eval" if registry else "test"
+    for model, label in (("kev9b", "Kev-9b"), ("kev27b", "Kev-27b")):
+        for variant in ("t", "tds"):
+            explicit_file = results_dir / "decision-model" / (
+                f"{model}_{kev_kind}_{variant}_rank_verify_results.json"
+            )
+            legacy_file = results_dir / "decision-model" / (
+                f"{model}_{kev_kind}_rank_verify_results.json"
+            )
+            path = explicit_file
+            if variant == "tds" and not path.exists():
+                path = legacy_file
+            if variant == "t" and not path.exists():
+                continue
+            kev_payload = load_json(path)
+            if kev_payload is None:
+                continue
+            if kev_payload.get("model_label", model) != model:
+                raise ValueError(f"model metadata does not match {path}")
+            if kev_payload.get("variant", variant) != variant:
+                raise ValueError(f"variant metadata does not match {path}")
+            n = n or kev_payload.get("n_rows")
+            tuned = kev_payload.get("tuned")
+            metrics = tuned.get("metrics", kev_payload["metrics"]) if tuned else kev_payload["metrics"]
+            rows.append(
+                {
+                    "label": f"{label}-{variant.upper()}",
+                    "r5": metrics.get("recall_at_5"),
+                    "mrr": metrics.get("mrr"),
+                    "micro": metrics.get("f1_micro"),
+                    "macro": metrics.get("f1_macro"),
+                }
+            )
         
     
     # Classifier runs: one row per results file
@@ -128,7 +127,7 @@ def build_rows(results_dir, registry=False):
                 "r5": payload["metrics"]["recall_at_5"],
                 "mrr": payload["metrics"]["mrr"],
                 "micro": payload["metrics"]["f1_micro"],
-                "macro": payload["metrics"]["f1_macro_present"],
+                "macro": payload["metrics"]["f1_macro"],
             }
         )
 
