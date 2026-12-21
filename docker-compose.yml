@@ -54,14 +54,17 @@ services:
   # would be the container itself). Outputs are written into the mounted code folder
   # (<eval-file-stem>_rank_verify_report.md / _results.json / _predictions.csv).
   eval-decision-model:
-    build: .
-    image: classifier
+    build:
+      context: .
+      dockerfile: classifier/Dockerfile
+    image: bk-classifier
     gpus: 
     - driver: nvidia
       device_ids: ["4"]
     shm_size: "8gb"
     volumes:
       - ./data-pipeline/data:/app/data
+      - ./data-pipeline/bk_mapping:/app/data-pipeline/bk_mapping:ro
       - ./kev-classifier:/app/kev-classifier
       - hf-cache:/root/.cache/huggingface
     environment:

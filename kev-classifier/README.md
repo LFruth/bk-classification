@@ -45,9 +45,9 @@ Any labelled CSV works via `--eval-file`.
 Two services: the Kev server (own image, GPU 5) and the evaluation (repo base image, GPU 4):
 
 ```
-docker compose build                # builds the kev-server image
+docker compose build kev eval-decision-model
 docker compose up -d kev            # start the Kev server; first run downloads ~17 GB of weights
-docker compose run --rm eval-decision-model   # results land in this folder
+docker compose run --rm --pull never eval-decision-model
 ```
 
 The `eval-decision-model` service mounts `data/` and this folder (so the prediction CSVs,
@@ -58,7 +58,7 @@ shared `hf-cache` volume. Inside the compose network the Kev server is reachable
 default is `http://127.0.0.1:8008`. Extra flags can be appended:
 
 ```
-docker compose run --rm eval-decision-model python decision-model/eval_decision_model.py --sample 50
+docker compose run --rm --pull never eval-decision-model python kev-classifier/eval_decision_model.py --sample 50
 ```
 
 | Flag | Default | Description |
