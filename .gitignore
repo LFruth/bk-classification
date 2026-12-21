@@ -3,5 +3,3 @@ __pycache__
 *.pyc
 classifier/models/**
 classifier/models/**
-# Large regenerable Kev raw score caches
-results/decision-model/cache/

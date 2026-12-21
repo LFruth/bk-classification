@@ -19,8 +19,8 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_DIR / "scripts"))
 from bk_metrics import build_multihot, ranking_metrics, set_metrics
 
-DATA_DIR = REPO_DIR / "data-pipeline" / "data"
-EVAL_FILE = DATA_DIR / "tplus" / "registry_eval.csv"
+DATA_DIR = REPO_DIR / "data"
+EVAL_FILE = DATA_DIR / "registry_eval.csv"
 OUT_DIR = Path(__file__).resolve().parent
 
 SCOPE = "base classes"
@@ -315,7 +315,7 @@ def main():
     parser.add_argument("--limit", type=int, default=None, help="take only the first N rows")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--eval-file", nargs="+", default=[str(EVAL_FILE)],
-                        help="CSV(s) with labelled eval rows, evaluated one after another (default: data-pipeline/data/tplus/registry_eval.csv)")
+                        help="CSV(s) with labelled eval rows, evaluated one after another (default: data/registry_eval.csv)")
     parser.add_argument("--topk", type=int, default=10, help="number of top-ranked options verified with noul questions")
     parser.add_argument("--threshold", type=float, default=None, help="noul verification threshold (default: classifier default)")
     parser.add_argument("--kev-url", default=os.environ.get("KEV_URL", "http://127.0.0.1:8008"),

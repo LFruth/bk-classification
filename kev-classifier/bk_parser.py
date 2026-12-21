@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-FILE = Path(__file__).resolve().parent.parent / "data-pipeline" / "bk_mapping" / "bk_vocab.json"
+FILE = Path(__file__).resolve().parent.parent.parent / "data-pipeline" / "bk_mapping" / "bk_vocab.json"
 GLOSS_FILE = Path(__file__).resolve().parent / "bk_glosses.json"
 
 

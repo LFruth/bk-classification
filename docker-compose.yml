@@ -55,7 +55,7 @@ services:
   # (<eval-file-stem>_rank_verify_report.md / _results.json / _predictions.csv).
   eval-decision-model:
     build: .
-    image: bk-classifier
+    image: classifier
     gpus: 
     - driver: nvidia
       device_ids: ["4"]
